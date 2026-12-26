@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="706" viewBox="0 0 960 706" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+<rect width="960" height="706" fill="#f4f5f7"/>
+<text x="20" y="30" font-size="19" font-weight="bold" fill="#111">Figure 22 - Kibana: read the logs of all three pods in Discover</text>
+<text x="20" y="51" font-size="12" fill="#8a1c14">Schematic mock-up (not a real screenshot): your version of the tool may look slightly different, look for the same names.</text>
+<g transform="translate(20,64)">
+<rect width="920" height="454" rx="8" fill="#fff" stroke="#9aa3ad"/>
+<rect width="920" height="34" rx="8" fill="#e5e7eb"/><rect y="26" width="920" height="8" fill="#e5e7eb"/>
+<circle cx="16" cy="17.0" r="5.5" fill="#ff5f57"/>
+<circle cx="34" cy="17.0" r="5.5" fill="#febc2e"/>
+<circle cx="52" cy="17.0" r="5.5" fill="#28c840"/>
+<rect x="84" y="6" width="816" height="22" rx="11" fill="#fff" stroke="#cfd4da"/>
+<text x="100" y="21" font-size="12" fill="#555">http://kibana.sre.local/app/discover</text>
+<svg x="0" y="34" width="920" height="420" viewBox="0 0 920 420" overflow="hidden">
+<rect x="0" y="0" width="920" height="48" rx="0" fill="#1f3a5f" stroke="none" stroke-width="1"/>
+<text x="16" y="29.0" font-size="15" font-weight="bold" fill="#fff" text-anchor="start">elastic  Kibana</text>
+<text x="904" y="29.0" font-size="12" font-weight="normal" fill="#d6dbe2" text-anchor="end">Discover</text>
+<text x="20" y="68" font-size="12" font-weight="600" fill="#444" text-anchor="start"></text>
+<rect x="20" y="74" width="200" height="28" rx="4" fill="#fff" stroke="#9aa3ad" stroke-width="1"/>
+<text x="28" y="93.0" font-size="13" font-weight="normal" fill="#222" text-anchor="start">Pod logs</text>
+<text x="202" y="93.0" font-size="12" font-weight="bold" fill="#555" text-anchor="start">v</text>
+<rect x="240" y="74" width="480" height="28" rx="4" fill="#fff" stroke="#9aa3ad" stroke-width="1"/>
+<text x="250" y="93" font-size="13" font-weight="normal" fill="#222" text-anchor="start">kubernetes.namespace : "sre-demo"</text>
+<rect x="740" y="74" width="160" height="28" rx="4" fill="#fff" stroke="#9aa3ad" stroke-width="1"/>
+<text x="750" y="93" font-size="13" font-weight="normal" fill="#222" text-anchor="start">Last 1 hour</text>
+<rect x="20" y="120" width="200" height="280" rx="4" fill="#f6f7f9" stroke="#dfe3e8" stroke-width="1"/>
+<text x="32" y="144" font-size="12" font-weight="bold" fill="#666" text-anchor="start">Available fields</text>
+<text x="32" y="170" font-size="12" font-weight="normal" fill="#222" text-anchor="start">kubernetes.pod.name   [add]</text>
+<text x="32" y="194" font-size="12" font-weight="normal" fill="#222" text-anchor="start">message   [add]</text>
+<text x="32" y="218" font-size="12" font-weight="normal" fill="#777" text-anchor="start">@timestamp</text>
+<rect x="240" y="120" width="660" height="280" rx="4" fill="#fff" stroke="#dfe3e8" stroke-width="1"/>
+<text x="252" y="144" font-size="12" font-weight="bold" fill="#666" text-anchor="start">@timestamp</text>
+<text x="360" y="144" font-size="12" font-weight="bold" fill="#666" text-anchor="start">kubernetes.pod.name</text>
+<text x="600" y="144" font-size="12" font-weight="bold" fill="#666" text-anchor="start">message</text>
+<line x1="240" y1="156" x2="900" y2="156" stroke="#dfe3e8" stroke-width="1"/>
+<text x="252" y="172" font-size="12" font-weight="normal" fill="#222" text-anchor="start">10:41:02</text>
+<text x="360" y="172" font-size="12" font-weight="normal" fill="#222" text-anchor="start">hello-app-6f7d-abcde</text>
+<text x="600" y="172" font-size="12" font-weight="normal" fill="#222" text-anchor="start">GET / 200</text>
+<line x1="240" y1="184" x2="900" y2="184" stroke="#dfe3e8" stroke-width="1"/>
+<text x="252" y="200" font-size="12" font-weight="normal" fill="#222" text-anchor="start">10:41:02</text>
+<text x="360" y="200" font-size="12" font-weight="normal" fill="#222" text-anchor="start">hello-app-6f7d-xyz12</text>
+<text x="600" y="200" font-size="12" font-weight="normal" fill="#222" text-anchor="start">GET / 200</text>
+<line x1="240" y1="212" x2="900" y2="212" stroke="#dfe3e8" stroke-width="1"/>
+<text x="252" y="228" font-size="12" font-weight="normal" fill="#222" text-anchor="start">10:41:03</text>
+<text x="360" y="228" font-size="12" font-weight="normal" fill="#222" text-anchor="start">ai-analyzer-portal-7c9-qq</text>
+<text x="600" y="228" font-size="12" font-weight="normal" fill="#222" text-anchor="start">report #3 created</text>
+<rect x="17" y="71" width="206" height="34" rx="6" fill="none" stroke="#d93025" stroke-width="2.5"/>
+<circle cx="17" cy="71" r="11" fill="#d93025"/><text x="17" y="76" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
+<rect x="237" y="71" width="486" height="34" rx="6" fill="none" stroke="#d93025" stroke-width="2.5"/>
+<circle cx="237" cy="71" r="11" fill="#d93025"/><text x="237" y="76" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
+<rect x="737" y="71" width="166" height="34" rx="6" fill="none" stroke="#d93025" stroke-width="2.5"/>
+<circle cx="737" cy="71" r="11" fill="#d93025"/><text x="737" y="76" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
+<rect x="21" y="151" width="196" height="58" rx="6" fill="none" stroke="#d93025" stroke-width="2.5"/>
+<circle cx="21" cy="151" r="11" fill="#d93025"/><text x="21" y="156" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">4</text>
+</svg></g>
+<text x="20" y="552" font-size="14" font-weight="bold" fill="#111">What to do (numbers match the red marks):</text>
+<circle cx="32" cy="571" r="9" fill="#d93025"/><text x="32" y="575" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
+<text x="50" y="576" font-size="13" fill="#222">Menu -&gt; Analytics -&gt; Discover.  Top left: choose the data view  Pod logs.</text>
+<circle cx="32" cy="597" r="9" fill="#d93025"/><text x="32" y="601" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
+<text x="50" y="602" font-size="13" fill="#222">Set the time range (top right) to  Last 1 hour.</text>
+<circle cx="32" cy="623" r="9" fill="#d93025"/><text x="32" y="627" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
+<text x="50" y="628" font-size="13" fill="#222">Query bar:  kubernetes.namespace : "sre-demo"  and press Enter.  Only one app:  kubernetes.pod.name : hello-app*</text>
+<text x="50" y="648" font-size="13" fill="#222">or  kubernetes.pod.name : ai-analyzer-portal*</text>
+<circle cx="32" cy="669" r="9" fill="#d93025"/><text x="32" y="673" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">4</text>
+<text x="50" y="674" font-size="13" fill="#222">In the field list on the left click  add  next to  kubernetes.pod.name  and  message  to see them as columns.</text>
+</svg>

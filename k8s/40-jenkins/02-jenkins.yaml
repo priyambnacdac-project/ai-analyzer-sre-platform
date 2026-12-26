@@ -1,0 +1,56 @@
+# Plain Jenkins server. Nothing is pre-configured: you unlock it, install plugins, add credentials,
+# connect it to Kubernetes and create the pipeline job yourself in the web UI (docs/STEP-BY-STEP.md).
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: { name: jenkins-home, namespace: cicd }
+spec:
+  accessModes: [ReadWriteOnce]
+  resources: { requests: { storage: 8Gi } }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: jenkins
+  namespace: cicd
+  labels: { app: jenkins }
+spec:
+  replicas: 1
+  strategy: { type: Recreate }
+  selector:
+    matchLabels: { app: jenkins }
+  template:
+    metadata:
+      labels: { app: jenkins }
+    spec:
+      serviceAccountName: jenkins
+      securityContext: { runAsUser: 1000, runAsGroup: 1000, fsGroup: 1000 }
+      containers:
+        - name: jenkins
+          image: jenkins/jenkins:lts-jdk17
+          ports:
+            - { name: web, containerPort: 8080 }
+            - { name: agent, containerPort: 50000 }
+          env:
+            - { name: JAVA_OPTS, value: "-Xmx768m" }
+          readinessProbe:
+            httpGet: { path: /login, port: web }
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            failureThreshold: 30
+          resources:
+            requests: { cpu: 300m, memory: 768Mi }
+            limits: { memory: 1536Mi }
+          volumeMounts:
+            - { name: jenkins-home, mountPath: /var/jenkins_home }
+      volumes:
+        - name: jenkins-home
+          persistentVolumeClaim: { claimName: jenkins-home }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: jenkins, namespace: cicd }
+spec:
+  selector: { app: jenkins }
+  ports:
+    - { name: web, port: 8080, targetPort: web }
+    - { name: agent, port: 50000, targetPort: agent }

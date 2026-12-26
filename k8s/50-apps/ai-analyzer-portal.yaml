@@ -1,0 +1,102 @@
+# Application AI Analyzer Portal: login-protected web UI, data stored on a PVC.
+# Needs the Secret "ai-analyzer-auth" (keys username, password, secret-key) - create it by hand first (docs/STEP-BY-STEP.md).
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: ai-analyzer-data
+  namespace: sre-demo
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 2Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ai-analyzer-portal
+  namespace: sre-demo
+  labels: { app.kubernetes.io/name: ai-analyzer-portal }
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate            # a ReadWriteOnce disk can be attached to only one pod at a time
+  selector:
+    matchLabels: { app.kubernetes.io/name: ai-analyzer-portal }
+  template:
+    metadata:
+      labels: { app.kubernetes.io/name: ai-analyzer-portal }
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        fsGroup: 10001        # makes the mounted disk writable for our non-root user
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: ai-analyzer-portal
+          image: docker.io/__DOCKERHUB_USER__/ai-analyzer-portal:__IMAGE_TAG__
+          imagePullPolicy: IfNotPresent
+          ports:
+            - { name: http, containerPort: 8080 }
+            - { name: metrics, containerPort: 9100 }
+          env:
+            - name: ADMIN_USER
+              valueFrom: { secretKeyRef: { name: ai-analyzer-auth, key: username } }
+            - name: ADMIN_PASSWORD
+              valueFrom: { secretKeyRef: { name: ai-analyzer-auth, key: password } }
+            - name: SECRET_KEY
+              valueFrom: { secretKeyRef: { name: ai-analyzer-auth, key: secret-key } }
+            - { name: DB_PATH, value: /data/sla.db }
+            - { name: PROMETHEUS_URL, value: "http://prometheus.monitoring.svc.cluster.local:9090" }
+            - { name: TARGET_JOB, value: hello-app }
+            - { name: TARGET_NAMESPACE, value: sre-demo }
+            - { name: TARGET_DNS, value: "hello-app-headless.sre-demo.svc.cluster.local" }
+          readinessProbe:
+            httpGet: { path: /healthz, port: http }
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /healthz, port: http }
+            initialDelaySeconds: 30
+            periodSeconds: 20
+          resources:
+            requests: { cpu: 100m, memory: 768Mi }
+            limits: { memory: 1536Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: ["ALL"] }
+          volumeMounts:
+            - { name: data, mountPath: /data }
+            - { name: tmp, mountPath: /tmp }
+      volumes:
+        - name: data
+          persistentVolumeClaim: { claimName: ai-analyzer-data }
+        - name: tmp
+          emptyDir: {}
+---
+# User entry point. On Kind there is no cloud load balancer: NodePort 30080 is mapped to http://localhost:8081 (kind/kind-config.yaml).
+# Only the web port is exposed here - /metrics (port 9100) is NOT reachable from outside.
+apiVersion: v1
+kind: Service
+metadata:
+  name: ai-analyzer-portal
+  namespace: sre-demo
+  labels: { app.kubernetes.io/name: ai-analyzer-portal }
+spec:
+  type: NodePort
+  selector: { app.kubernetes.io/name: ai-analyzer-portal }
+  ports:
+    - { name: http, port: 80, targetPort: http, nodePort: 30080 }
+---
+# Internal only: Prometheus scrapes the portal's metrics through the pod port named "metrics".
+apiVersion: v1
+kind: Service
+metadata:
+  name: ai-analyzer-portal-metrics
+  namespace: sre-demo
+spec:
+  type: ClusterIP
+  selector: { app.kubernetes.io/name: ai-analyzer-portal }
+  ports:
+    - { name: metrics, port: 9100, targetPort: metrics }

@@ -1,0 +1,12 @@
+build/
+bin/
+*.tar
+.token
+.env
+__pycache__/
+.pytest_cache/
+*.pyc
+# filled-in secrets must never be committed
+secrets/
+*.secret.yaml
+k8s/secrets-templates/*.yaml

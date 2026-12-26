@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="852" viewBox="0 0 960 852" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+<rect width="960" height="852" fill="#f4f5f7"/>
+<text x="20" y="30" font-size="19" font-weight="bold" fill="#111">Figure 14 - Jenkins: connect Jenkins to Kubernetes (Clouds -&gt; Kubernetes)</text>
+<text x="20" y="51" font-size="12" fill="#8a1c14">Schematic mock-up (not a real screenshot): your version of the tool may look slightly different, look for the same names.</text>
+<g transform="translate(20,64)">
+<rect width="920" height="574" rx="8" fill="#fff" stroke="#9aa3ad"/>
+<rect width="920" height="34" rx="8" fill="#e5e7eb"/><rect y="26" width="920" height="8" fill="#e5e7eb"/>
+<circle cx="16" cy="17.0" r="5.5" fill="#ff5f57"/>
+<circle cx="34" cy="17.0" r="5.5" fill="#febc2e"/>
+<circle cx="52" cy="17.0" r="5.5" fill="#28c840"/>
+<rect x="84" y="6" width="816" height="22" rx="11" fill="#fff" stroke="#cfd4da"/>
+<text x="100" y="21" font-size="12" fill="#555">http://jenkins.sre.local/manage/cloud/</text>
+<svg x="0" y="34" width="920" height="540" viewBox="0 0 920 540" overflow="hidden">
+<rect x="0" y="0" width="920" height="48" rx="0" fill="#335061" stroke="none" stroke-width="1"/>
+<text x="16" y="29.0" font-size="15" font-weight="bold" fill="#fff" text-anchor="start">Jenkins</text>
+<text x="904" y="29.0" font-size="12" font-weight="normal" fill="#d6dbe2" text-anchor="end">admin   |   log out</text>
+<text x="20" y="80" font-size="11" font-weight="normal" fill="#777" text-anchor="start">Dashboard &gt; Manage Jenkins &gt; Clouds &gt; kubernetes &gt; Configure</text>
+<text x="20" y="114" font-size="12" font-weight="600" fill="#444" text-anchor="start">Name</text>
+<rect x="20" y="120" width="260" height="30" rx="4" fill="#fff" stroke="#9aa3ad" stroke-width="1"/>
+<text x="28" y="140.0" font-size="13" font-weight="normal" fill="#222" text-anchor="start">kubernetes</text>
+<text x="20" y="170" font-size="12" font-weight="600" fill="#444" text-anchor="start">Kubernetes URL</text>
+<rect x="20" y="176" width="420" height="30" rx="4" fill="#fff" stroke="#9aa3ad" stroke-width="1"/>
+<text x="28" y="196.0" font-size="13" font-weight="normal" fill="#222" text-anchor="start"></text>
+<text x="20" y="221" font-size="11" font-weight="normal" fill="#777" text-anchor="start">(leave empty = in-cluster)</text>
+<text x="470" y="170" font-size="12" font-weight="600" fill="#444" text-anchor="start">Kubernetes server certificate key</text>
+<rect x="470" y="176" width="420" height="30" rx="4" fill="#fff" stroke="#9aa3ad" stroke-width="1"/>
+<text x="478" y="196.0" font-size="13" font-weight="normal" fill="#222" text-anchor="start"></text>
+<text x="470" y="221" font-size="11" font-weight="normal" fill="#777" text-anchor="start">(leave empty)</text>
+<text x="20" y="244" font-size="12" font-weight="600" fill="#444" text-anchor="start">Kubernetes Namespace</text>
+<rect x="20" y="250" width="260" height="30" rx="4" fill="#fff" stroke="#9aa3ad" stroke-width="1"/>
+<text x="28" y="270.0" font-size="13" font-weight="normal" fill="#222" text-anchor="start">cicd</text>
+<rect x="320" y="258" width="15" height="15" rx="3" fill="#2563eb" stroke="#2563eb" stroke-width="1"/>
+<text x="327.5" y="270" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">x</text>
+<text x="344" y="270" font-size="13" font-weight="normal" fill="#222" text-anchor="start">WebSocket</text>
+<text x="20" y="322" font-size="12" font-weight="600" fill="#444" text-anchor="start">Jenkins URL</text>
+<rect x="20" y="328" width="520" height="30" rx="4" fill="#fff" stroke="#9aa3ad" stroke-width="1"/>
+<text x="28" y="348.0" font-size="13" font-weight="normal" fill="#222" text-anchor="start">http://jenkins.cicd.svc.cluster.local:8080</text>
+<text x="20" y="374" font-size="12" font-weight="600" fill="#444" text-anchor="start">Jenkins tunnel</text>
+<rect x="20" y="380" width="520" height="30" rx="4" fill="#fff" stroke="#9aa3ad" stroke-width="1"/>
+<text x="28" y="400.0" font-size="13" font-weight="normal" fill="#222" text-anchor="start"></text>
+<text x="20" y="425" font-size="11" font-weight="normal" fill="#777" text-anchor="start">(leave empty when WebSocket is ticked)</text>
+<rect x="20" y="436" width="140" height="32" rx="5" fill="#f3f4f6" stroke="#9aa3ad" stroke-width="1"/>
+<text x="90.0" y="457.0" font-size="13" font-weight="600" fill="#222" text-anchor="middle">Test Connection</text>
+<text x="176" y="457" font-size="13" font-weight="600" fill="#1a7f37" text-anchor="start">Connected to Kubernetes v1.30.8</text>
+<rect x="20" y="486" width="80" height="30" rx="5" fill="#2563eb" stroke="#2563eb" stroke-width="1"/>
+<text x="60.0" y="506.0" font-size="13" font-weight="600" fill="#fff" text-anchor="middle">Save</text>
+<rect x="17" y="63" width="386" height="24" rx="6" fill="none" stroke="#d93025" stroke-width="2.5"/>
+<circle cx="410" cy="75" r="11" fill="#d93025"/><text x="410" y="80" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
+<rect x="17" y="247" width="266" height="36" rx="6" fill="none" stroke="#d93025" stroke-width="2.5"/>
+<circle cx="17" cy="247" r="11" fill="#d93025"/><text x="17" y="252" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
+<rect x="317" y="251" width="116" height="28" rx="6" fill="none" stroke="#d93025" stroke-width="2.5"/>
+<circle cx="440" cy="254" r="11" fill="#d93025"/><text x="440" y="259" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
+<rect x="17" y="325" width="526" height="36" rx="6" fill="none" stroke="#d93025" stroke-width="2.5"/>
+<circle cx="550" cy="328" r="11" fill="#d93025"/><text x="550" y="333" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
+<rect x="17" y="433" width="146" height="38" rx="6" fill="none" stroke="#d93025" stroke-width="2.5"/>
+<circle cx="17" cy="433" r="11" fill="#d93025"/><text x="17" y="438" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">4</text>
+<rect x="17" y="483" width="86" height="36" rx="6" fill="none" stroke="#d93025" stroke-width="2.5"/>
+<circle cx="17" cy="483" r="11" fill="#d93025"/><text x="17" y="488" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">5</text>
+</svg></g>
+<text x="20" y="672" font-size="14" font-weight="bold" fill="#111">What to do (numbers match the red marks):</text>
+<circle cx="32" cy="691" r="9" fill="#d93025"/><text x="32" y="695" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
+<text x="50" y="696" font-size="13" fill="#222">Manage Jenkins -&gt; Clouds -&gt; New cloud.  Name: kubernetes.  Type: Kubernetes.  Click Create.</text>
+<circle cx="32" cy="717" r="9" fill="#d93025"/><text x="32" y="721" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
+<text x="50" y="722" font-size="13" fill="#222">Leave 'Kubernetes URL' and 'Kubernetes server certificate key' EMPTY (Jenkins runs inside the cluster and uses</text>
+<text x="50" y="742" font-size="13" fill="#222">its own service account).  Kubernetes Namespace = cicd.</text>
+<circle cx="32" cy="763" r="9" fill="#d93025"/><text x="32" y="767" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
+<text x="50" y="768" font-size="13" fill="#222">Tick  WebSocket.  Jenkins URL =  http://jenkins.cicd.svc.cluster.local:8080</text>
+<circle cx="32" cy="789" r="9" fill="#d93025"/><text x="32" y="793" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">4</text>
+<text x="50" y="794" font-size="13" fill="#222">Click  Test Connection : it must answer 'Connected to Kubernetes v1.30.x'.  Then Save.</text>
+<circle cx="32" cy="815" r="9" fill="#d93025"/><text x="32" y="819" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">5</text>
+<text x="50" y="820" font-size="13" fill="#222">Do not add pod templates: every pipeline describes its own build pod in the Jenkinsfile.</text>
+</svg>

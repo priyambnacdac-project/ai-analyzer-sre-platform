@@ -1,0 +1,21 @@
+apiVersion: kibana.k8s.elastic.co/v1
+kind: Kibana
+metadata:
+  name: logging-kb
+  namespace: logging
+spec:
+  version: 8.15.0
+  count: 1
+  elasticsearchRef:
+    name: logging-es
+  http:
+    tls:
+      selfSignedCertificate:
+        disabled: true         # plain http inside the cluster; we reach it with kubectl port-forward
+  podTemplate:
+    spec:
+      containers:
+        - name: kibana
+          resources:
+            requests: { cpu: 200m, memory: 1Gi }
+            limits: { memory: 1Gi }

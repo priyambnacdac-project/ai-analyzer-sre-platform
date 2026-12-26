@@ -1,0 +1,14 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: sonarqube
+  namespace: cicd
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: "64m"      # analysis reports can be big
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: sonarqube.sre.local
+      http:
+        paths:
+          - { path: /, pathType: Prefix, backend: { service: { name: sonarqube, port: { number: 9000 } } } }

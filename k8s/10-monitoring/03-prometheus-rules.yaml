@@ -1,0 +1,100 @@
+# Alert rules. Every alert carries the label namespace=sre-demo, which is what Alertmanager routes to PagerDuty.
+# SLO used in the burn-rate alerts: 99.5% availability  -> error budget 0.5% = 0.005
+#   fast burn  = 14.4 x 0.005 = 0.072  (1h and 5m windows)     slow burn = 6 x 0.005 = 0.03  (6h and 30m windows)
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: prometheus-rules
+  namespace: monitoring
+data:
+  alerts.yml: |
+    groups:
+      - name: hello-app.availability
+        rules:
+          - alert: HelloAppNoTargets
+            expr: absent(up{job="hello-app", namespace="sre-demo"})
+            for: 2m
+            labels: { severity: critical, namespace: sre-demo }
+            annotations:
+              summary: "Prometheus sees no hello-app pod at all"
+              description: "No hello-app target exists for 2 minutes (are the pods deleted?)."
+          - alert: HelloAppTargetDown
+            expr: up{job="hello-app", namespace="sre-demo"} == 0
+            for: 1m
+            labels: { severity: critical, namespace: sre-demo }
+            annotations:
+              summary: "hello-app pod {{ $labels.pod }} cannot be scraped"
+              description: "Prometheus cannot reach the metrics endpoint of {{ $labels.pod }} for 1 minute."
+          - alert: HelloAppReplicasUnavailable
+            expr: kube_deployment_status_replicas_available{namespace="sre-demo", deployment="hello-app"} < 2
+            for: 2m
+            labels: { severity: critical, namespace: sre-demo }
+            annotations:
+              summary: "hello-app has fewer than 2 ready pods"
+              description: "Only {{ $value }} hello-app pod(s) are ready."
+          - alert: HelloAppHighErrorRate
+            expr: |
+              sum by (pod) (rate(http_requests_total{job="hello-app", code=~"5.."}[5m]))
+                / sum by (pod) (rate(http_requests_total{job="hello-app"}[5m])) > 0.05
+            for: 2m
+            labels: { severity: critical, namespace: sre-demo }
+            annotations:
+              summary: "More than 5% HTTP 5xx on {{ $labels.pod }}"
+              description: "Error ratio is {{ $value | humanizePercentage }} over 5 minutes."
+          - alert: HelloAppHighLatencyP95
+            expr: |
+              histogram_quantile(0.95, sum by (le, pod) (rate(http_request_duration_seconds_bucket{job="hello-app"}[5m]))) > 0.5
+            for: 5m
+            labels: { severity: warning, namespace: sre-demo }
+            annotations:
+              summary: "p95 latency above 0.5s on {{ $labels.pod }}"
+              description: "p95 latency is {{ $value | humanizeDuration }}."
+      - name: hello-app.error-budget
+        rules:
+          - alert: HelloAppErrorBudgetFastBurn
+            expr: |
+              (
+                sum(rate(http_requests_total{job="hello-app", code=~"5.."}[1h])) / sum(rate(http_requests_total{job="hello-app"}[1h])) > 0.072
+              ) and (
+                sum(rate(http_requests_total{job="hello-app", code=~"5.."}[5m])) / sum(rate(http_requests_total{job="hello-app"}[5m])) > 0.072
+              )
+            for: 2m
+            labels: { severity: critical, namespace: sre-demo }
+            annotations:
+              summary: "hello-app is burning its error budget 14x too fast"
+              description: "At this rate the 30-day error budget would be gone in about 2 days."
+          - alert: HelloAppErrorBudgetSlowBurn
+            expr: |
+              (
+                sum(rate(http_requests_total{job="hello-app", code=~"5.."}[6h])) / sum(rate(http_requests_total{job="hello-app"}[6h])) > 0.03
+              ) and (
+                sum(rate(http_requests_total{job="hello-app", code=~"5.."}[30m])) / sum(rate(http_requests_total{job="hello-app"}[30m])) > 0.03
+              )
+            for: 15m
+            labels: { severity: warning, namespace: sre-demo }
+            annotations:
+              summary: "hello-app is burning its error budget 6x too fast"
+              description: "At this rate the 30-day error budget would be gone in about 5 days."
+      - name: sre-demo.pods
+        rules:
+          - alert: AiAnalyzerPortalDown
+            expr: kube_deployment_status_replicas_available{namespace="sre-demo", deployment="ai-analyzer-portal"} < 1
+            for: 3m
+            labels: { severity: critical, namespace: sre-demo }
+            annotations:
+              summary: "The Application AI Analyzer Portal has no ready pod"
+              description: "No ai-analyzer-portal pod has been ready for 3 minutes."
+          - alert: AiAnalyzerPortalPrometheusErrors
+            expr: sum(increase(sla_report_failures_total{reason="prometheus"}[15m])) > 3
+            for: 5m
+            labels: { severity: warning, namespace: sre-demo }
+            annotations:
+              summary: "The portal cannot read data from Prometheus"
+              description: "More than 3 report failures caused by Prometheus errors in 15 minutes."
+          - alert: PodCrashLooping
+            expr: increase(kube_pod_container_status_restarts_total{namespace="sre-demo"}[15m]) > 3
+            for: 1m
+            labels: { severity: critical, namespace: sre-demo }
+            annotations:
+              summary: "Pod {{ $labels.pod }} is restarting repeatedly"
+              description: "Container {{ $labels.container }} restarted more than 3 times in 15 minutes."

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="626" viewBox="0 0 960 626" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+<rect width="960" height="626" fill="#f4f5f7"/>
+<text x="20" y="30" font-size="19" font-weight="bold" fill="#111">Figure 15 - Jenkins: create a Pipeline job</text>
+<text x="20" y="51" font-size="12" fill="#8a1c14">Schematic mock-up (not a real screenshot): your version of the tool may look slightly different, look for the same names.</text>
+<g transform="translate(20,64)">
+<rect width="920" height="394" rx="8" fill="#fff" stroke="#9aa3ad"/>
+<rect width="920" height="34" rx="8" fill="#e5e7eb"/><rect y="26" width="920" height="8" fill="#e5e7eb"/>
+<circle cx="16" cy="17.0" r="5.5" fill="#ff5f57"/>
+<circle cx="34" cy="17.0" r="5.5" fill="#febc2e"/>
+<circle cx="52" cy="17.0" r="5.5" fill="#28c840"/>
+<rect x="84" y="6" width="816" height="22" rx="11" fill="#fff" stroke="#cfd4da"/>
+<text x="100" y="21" font-size="12" fill="#555">http://jenkins.sre.local/view/all/newJob</text>
+<svg x="0" y="34" width="920" height="360" viewBox="0 0 920 360" overflow="hidden">
+<rect x="0" y="0" width="920" height="48" rx="0" fill="#335061" stroke="none" stroke-width="1"/>
+<text x="16" y="29.0" font-size="15" font-weight="bold" fill="#fff" text-anchor="start">Jenkins</text>
+<text x="904" y="29.0" font-size="12" font-weight="normal" fill="#d6dbe2" text-anchor="end">admin   |   log out</text>
+<rect x="0" y="48" width="200" height="312" rx="0" fill="#f6f7f9" stroke="#dfe3e8" stroke-width="1"/>
+<rect x="6" y="59" width="188" height="26" rx="5" fill="#e3ecfd" stroke="none" stroke-width="1"/>
+<text x="16" y="76" font-size="13" font-weight="600" fill="#1d4ed8" text-anchor="start">New Item</text>
+<text x="16" y="106" font-size="13" font-weight="normal" fill="#333" text-anchor="start">People</text>
+<text x="16" y="136" font-size="13" font-weight="normal" fill="#333" text-anchor="start">Build History</text>
+<text x="16" y="166" font-size="13" font-weight="normal" fill="#333" text-anchor="start">Manage Jenkins</text>
+<text x="230" y="92" font-size="16" font-weight="600" fill="#222" text-anchor="start">Enter an item name</text>
+<rect x="230" y="104" width="420" height="32" rx="4" fill="#fff" stroke="#9aa3ad" stroke-width="1"/>
+<text x="242" y="125" font-size="13" font-weight="normal" fill="#222" text-anchor="start">ai-analyzer-platform</text>
+<rect x="230" y="160" width="300" height="44" rx="6" fill="#e3ecfd" stroke="#2563eb" stroke-width="1"/>
+<text x="246" y="180" font-size="14" font-weight="bold" fill="#222" text-anchor="start">Pipeline</text>
+<text x="246" y="196" font-size="11" font-weight="normal" fill="#555" text-anchor="start">Orchestrates long-running activities, written as code</text>
+<rect x="230" y="214" width="300" height="44" rx="6" fill="#fff" stroke="#cfd4da" stroke-width="1"/>
+<text x="246" y="234" font-size="13" font-weight="normal" fill="#777" text-anchor="start">Freestyle project</text>
+<rect x="230" y="290" width="70" height="32" rx="5" fill="#2563eb" stroke="#2563eb" stroke-width="1"/>
+<text x="265.0" y="311.0" font-size="13" font-weight="600" fill="#fff" text-anchor="middle">OK</text>
+<rect x="3" y="56" width="194" height="32" rx="6" fill="none" stroke="#d93025" stroke-width="2.5"/>
+<circle cx="180" cy="72.0" r="11" fill="#d93025"/><text x="180" y="77.0" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
+<rect x="227" y="101" width="426" height="38" rx="6" fill="none" stroke="#d93025" stroke-width="2.5"/>
+<circle cx="227" cy="101" r="11" fill="#d93025"/><text x="227" y="106" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
+<rect x="227" y="157" width="306" height="50" rx="6" fill="none" stroke="#d93025" stroke-width="2.5"/>
+<circle cx="227" cy="157" r="11" fill="#d93025"/><text x="227" y="162" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
+<rect x="227" y="287" width="76" height="38" rx="6" fill="none" stroke="#d93025" stroke-width="2.5"/>
+<circle cx="227" cy="287" r="11" fill="#d93025"/><text x="227" y="292" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">4</text>
+</svg></g>
+<text x="20" y="492" font-size="14" font-weight="bold" fill="#111">What to do (numbers match the red marks):</text>
+<circle cx="32" cy="511" r="9" fill="#d93025"/><text x="32" y="515" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
+<text x="50" y="516" font-size="13" fill="#222">Dashboard -&gt; New Item (left menu).</text>
+<circle cx="32" cy="537" r="9" fill="#d93025"/><text x="32" y="541" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
+<text x="50" y="542" font-size="13" fill="#222">Enter an item name:  ai-analyzer-platform.</text>
+<circle cx="32" cy="563" r="9" fill="#d93025"/><text x="32" y="567" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
+<text x="50" y="568" font-size="13" fill="#222">Select the type  Pipeline  (NOT 'Freestyle project').</text>
+<circle cx="32" cy="589" r="9" fill="#d93025"/><text x="32" y="593" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">4</text>
+<text x="50" y="594" font-size="13" fill="#222">Click  OK  - the job configuration page opens (Figures 16 and 17).</text>
+</svg>

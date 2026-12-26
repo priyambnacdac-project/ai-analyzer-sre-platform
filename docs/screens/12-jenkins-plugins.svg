@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="686" viewBox="0 0 960 686" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+<rect width="960" height="686" fill="#f4f5f7"/>
+<text x="20" y="30" font-size="19" font-weight="bold" fill="#111">Figure 12 - Jenkins: install the Kubernetes plugin (so builds can run in temporary pods)</text>
+<text x="20" y="51" font-size="12" fill="#8a1c14">Schematic mock-up (not a real screenshot): your version of the tool may look slightly different, look for the same names.</text>
+<g transform="translate(20,64)">
+<rect width="920" height="434" rx="8" fill="#fff" stroke="#9aa3ad"/>
+<rect width="920" height="34" rx="8" fill="#e5e7eb"/><rect y="26" width="920" height="8" fill="#e5e7eb"/>
+<circle cx="16" cy="17.0" r="5.5" fill="#ff5f57"/>
+<circle cx="34" cy="17.0" r="5.5" fill="#febc2e"/>
+<circle cx="52" cy="17.0" r="5.5" fill="#28c840"/>
+<rect x="84" y="6" width="816" height="22" rx="11" fill="#fff" stroke="#cfd4da"/>
+<text x="100" y="21" font-size="12" fill="#555">http://jenkins.sre.local/manage/pluginManager/available</text>
+<svg x="0" y="34" width="920" height="400" viewBox="0 0 920 400" overflow="hidden">
+<rect x="0" y="0" width="920" height="48" rx="0" fill="#335061" stroke="none" stroke-width="1"/>
+<text x="16" y="29.0" font-size="15" font-weight="bold" fill="#fff" text-anchor="start">Jenkins</text>
+<text x="904" y="29.0" font-size="12" font-weight="normal" fill="#d6dbe2" text-anchor="end">admin   |   log out</text>
+<rect x="0" y="48" width="230" height="352" rx="0" fill="#f6f7f9" stroke="#dfe3e8" stroke-width="1"/>
+<text x="14" y="76" font-size="12" font-weight="bold" fill="#666" text-anchor="start">Plugins</text>
+<text x="16" y="102" font-size="13" font-weight="normal" fill="#333" text-anchor="start">Updates</text>
+<rect x="6" y="115" width="218" height="26" rx="5" fill="#e3ecfd" stroke="none" stroke-width="1"/>
+<text x="16" y="132" font-size="13" font-weight="600" fill="#1d4ed8" text-anchor="start">Available plugins</text>
+<text x="16" y="162" font-size="13" font-weight="normal" fill="#333" text-anchor="start">Installed plugins</text>
+<text x="16" y="192" font-size="13" font-weight="normal" fill="#333" text-anchor="start">Advanced settings</text>
+<text x="260" y="92" font-size="20" font-weight="600" fill="#222" text-anchor="start">Plugins</text>
+<text x="500" y="92" font-size="11" font-weight="normal" fill="#777" text-anchor="start">Dashboard &gt; Manage Jenkins &gt; Plugins</text>
+<text x="260" y="124" font-size="12" font-weight="600" fill="#444" text-anchor="start"></text>
+<rect x="260" y="130" width="420" height="30" rx="4" fill="#fff" stroke="#9aa3ad" stroke-width="1"/>
+<text x="268" y="150.0" font-size="13" font-weight="normal" fill="#222" text-anchor="start">Kubernetes</text>
+<rect x="780" y="100" width="100" height="32" rx="5" fill="#2563eb" stroke="#2563eb" stroke-width="1"/>
+<text x="830.0" y="121.0" font-size="13" font-weight="600" fill="#fff" text-anchor="middle">Install</text>
+<rect x="260" y="180" width="620" height="54" rx="6" fill="#f6f8fa" stroke="#cfd4da" stroke-width="1"/>
+<rect x="276" y="200" width="15" height="15" rx="3" fill="#2563eb" stroke="#2563eb" stroke-width="1"/>
+<text x="283.5" y="212" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">x</text>
+<text x="300" y="212" font-size="13" font-weight="normal" fill="#222" text-anchor="start">Kubernetes   4xxx.xxx   Cloud Providers / Agent Management</text>
+<rect x="260" y="300" width="620" height="60" rx="6" fill="#fff8c5" stroke="#d4a72c" stroke-width="1"/>
+<rect x="276" y="324" width="15" height="15" rx="3" fill="#2563eb" stroke="#2563eb" stroke-width="1"/>
+<text x="283.5" y="336" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">x</text>
+<text x="300" y="336" font-size="13" font-weight="normal" fill="#222" text-anchor="start">Restart Jenkins when installation is complete and no jobs are running</text>
+<rect x="3" y="112" width="224" height="32" rx="6" fill="none" stroke="#d93025" stroke-width="2.5"/>
+<circle cx="210" cy="128.0" r="11" fill="#d93025"/><text x="210" y="133.0" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
+<rect x="497" y="73" width="266" height="26" rx="6" fill="none" stroke="#d93025" stroke-width="2.5"/>
+<circle cx="490" cy="70" r="11" fill="#d93025"/><text x="490" y="75" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
+<rect x="777" y="97" width="106" height="38" rx="6" fill="none" stroke="#d93025" stroke-width="2.5"/>
+<circle cx="770" cy="96" r="11" fill="#d93025"/><text x="770" y="101" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
+<rect x="257" y="177" width="626" height="60" rx="6" fill="none" stroke="#d93025" stroke-width="2.5"/>
+<circle cx="250" cy="180" r="11" fill="#d93025"/><text x="250" y="185" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
+<rect x="257" y="297" width="626" height="66" rx="6" fill="none" stroke="#d93025" stroke-width="2.5"/>
+<circle cx="257" cy="297" r="11" fill="#d93025"/><text x="257" y="302" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">4</text>
+</svg></g>
+<text x="20" y="532" font-size="14" font-weight="bold" fill="#111">What to do (numbers match the red marks):</text>
+<circle cx="32" cy="551" r="9" fill="#d93025"/><text x="32" y="555" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
+<text x="50" y="556" font-size="13" fill="#222">Dashboard -&gt; Manage Jenkins (left menu) -&gt; Plugins.</text>
+<circle cx="32" cy="577" r="9" fill="#d93025"/><text x="32" y="581" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
+<text x="50" y="582" font-size="13" fill="#222">Left menu  Available plugins .  In the search box type  Kubernetes .</text>
+<circle cx="32" cy="603" r="9" fill="#d93025"/><text x="32" y="607" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
+<text x="50" y="608" font-size="13" fill="#222">Tick  Kubernetes  (by Jenkins project) and click  Install  (top right).</text>
+<circle cx="32" cy="629" r="9" fill="#d93025"/><text x="32" y="633" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">4</text>
+<text x="50" y="634" font-size="13" fill="#222">Tick 'Restart Jenkins when installation is complete and no jobs are running'. Wait until the page reloads, then</text>
+<text x="50" y="654" font-size="13" fill="#222">log in again.</text>
+</svg>

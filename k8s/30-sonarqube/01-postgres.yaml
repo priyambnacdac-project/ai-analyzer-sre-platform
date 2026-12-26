@@ -1,0 +1,45 @@
+# PostgreSQL database for SonarQube. Needs the Secret "sonarqube-db" (key jdbc-password) - create it by hand first.
+apiVersion: v1
+kind: Service
+metadata: { name: sonarqube-db, namespace: cicd }
+spec:
+  clusterIP: None
+  selector: { app: sonarqube-db }
+  ports: [{ name: pg, port: 5432 }]
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata: { name: sonarqube-db, namespace: cicd }
+spec:
+  serviceName: sonarqube-db
+  replicas: 1
+  selector:
+    matchLabels: { app: sonarqube-db }
+  template:
+    metadata:
+      labels: { app: sonarqube-db }
+    spec:
+      securityContext: { fsGroup: 999 }
+      containers:
+        - name: postgres
+          image: postgres:16
+          ports: [{ name: pg, containerPort: 5432 }]
+          env:
+            - { name: POSTGRES_DB, value: sonarqube }
+            - { name: POSTGRES_USER, value: sonarqube }
+            - { name: PGDATA, value: /var/lib/postgresql/data/pgdata }
+            - name: POSTGRES_PASSWORD
+              valueFrom: { secretKeyRef: { name: sonarqube-db, key: jdbc-password } }
+          readinessProbe:
+            exec: { command: ["pg_isready", "-U", "sonarqube", "-d", "sonarqube"] }
+            periodSeconds: 10
+          resources:
+            requests: { cpu: 100m, memory: 256Mi }
+            limits: { memory: 512Mi }
+          volumeMounts:
+            - { name: data, mountPath: /var/lib/postgresql/data }
+  volumeClaimTemplates:
+    - metadata: { name: data }
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources: { requests: { storage: 5Gi } }

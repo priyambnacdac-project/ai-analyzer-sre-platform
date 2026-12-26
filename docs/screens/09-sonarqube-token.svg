@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="666" viewBox="0 0 960 666" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+<rect width="960" height="666" fill="#f4f5f7"/>
+<text x="20" y="30" font-size="19" font-weight="bold" fill="#111">Figure 9 - SonarQube: generate the token that Jenkins will use</text>
+<text x="20" y="51" font-size="12" fill="#8a1c14">Schematic mock-up (not a real screenshot): your version of the tool may look slightly different, look for the same names.</text>
+<g transform="translate(20,64)">
+<rect width="920" height="414" rx="8" fill="#fff" stroke="#9aa3ad"/>
+<rect width="920" height="34" rx="8" fill="#e5e7eb"/><rect y="26" width="920" height="8" fill="#e5e7eb"/>
+<circle cx="16" cy="17.0" r="5.5" fill="#ff5f57"/>
+<circle cx="34" cy="17.0" r="5.5" fill="#febc2e"/>
+<circle cx="52" cy="17.0" r="5.5" fill="#28c840"/>
+<rect x="84" y="6" width="816" height="22" rx="11" fill="#fff" stroke="#cfd4da"/>
+<text x="100" y="21" font-size="12" fill="#555">http://sonarqube.sre.local/account/security</text>
+<svg x="0" y="34" width="920" height="380" viewBox="0 0 920 380" overflow="hidden">
+<rect x="0" y="0" width="920" height="48" rx="0" fill="#2b3441" stroke="none" stroke-width="1"/>
+<text x="16" y="29.0" font-size="15" font-weight="bold" fill="#fff" text-anchor="start">sonarqube</text>
+<text x="904" y="29.0" font-size="12" font-weight="normal" fill="#d6dbe2" text-anchor="end">Projects  Issues  Rules  Quality Gates  Administration     (A)</text>
+<text x="62.2" y="100" font-size="13" font-weight="normal" fill="#555" text-anchor="middle">Profile</text>
+<rect x="98.4" y="82" width="71.6" height="28" rx="4" fill="#fff" stroke="#9aa3ad" stroke-width="1"/>
+<text x="134.2" y="100" font-size="13" font-weight="600" fill="#1d4ed8" text-anchor="middle">Security</text>
+<text x="227.8" y="100" font-size="13" font-weight="normal" fill="#555" text-anchor="middle">Notifications</text>
+<text x="321.40000000000003" y="100" font-size="13" font-weight="normal" fill="#555" text-anchor="middle">Projects</text>
+<line x1="30" y1="110" x2="900" y2="110" stroke="#cfd4da" stroke-width="1"/>
+<text x="30" y="150" font-size="16" font-weight="600" fill="#222" text-anchor="start">Generate Tokens</text>
+<text x="30" y="176" font-size="12" font-weight="600" fill="#444" text-anchor="start">Name</text>
+<rect x="30" y="182" width="220" height="30" rx="4" fill="#fff" stroke="#9aa3ad" stroke-width="1"/>
+<text x="38" y="202.0" font-size="13" font-weight="normal" fill="#222" text-anchor="start">jenkins</text>
+<text x="270" y="176" font-size="12" font-weight="600" fill="#444" text-anchor="start">Type</text>
+<rect x="270" y="182" width="190" height="30" rx="4" fill="#fff" stroke="#9aa3ad" stroke-width="1"/>
+<text x="278" y="202.0" font-size="13" font-weight="normal" fill="#222" text-anchor="start">User Token</text>
+<text x="442" y="202.0" font-size="12" font-weight="bold" fill="#555" text-anchor="start">v</text>
+<text x="480" y="176" font-size="12" font-weight="600" fill="#444" text-anchor="start">Expires in</text>
+<rect x="480" y="182" width="190" height="30" rx="4" fill="#fff" stroke="#9aa3ad" stroke-width="1"/>
+<text x="488" y="202.0" font-size="13" font-weight="normal" fill="#222" text-anchor="start">No expiration</text>
+<text x="652" y="202.0" font-size="12" font-weight="bold" fill="#555" text-anchor="start">v</text>
+<rect x="690" y="182" width="100" height="30" rx="5" fill="#2563eb" stroke="#2563eb" stroke-width="1"/>
+<text x="740.0" y="202.0" font-size="13" font-weight="600" fill="#fff" text-anchor="middle">Generate</text>
+<rect x="30" y="250" width="860" height="60" rx="6" fill="#e6f4ea" stroke="#a8d5b5" stroke-width="1"/>
+<text x="46" y="275" font-size="13" font-weight="600" fill="#222" text-anchor="start">New token  jenkins :  squ_0123456789abcdef...  (copy it now)</text>
+<text x="46" y="296" font-size="12" font-weight="normal" fill="#555" text-anchor="start">Tokens you generated: jenkins - created today</text>
+<rect x="859" y="7" width="44" height="34" rx="6" fill="none" stroke="#d93025" stroke-width="2.5"/>
+<circle cx="859" cy="7" r="11" fill="#d93025"/><text x="859" y="12" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
+<rect x="95.4" y="79" width="77.6" height="34" rx="6" fill="none" stroke="#d93025" stroke-width="2.5"/>
+<circle cx="156.0" cy="96.0" r="11" fill="#d93025"/><text x="156.0" y="101.0" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
+<rect x="27" y="179" width="646" height="36" rx="6" fill="none" stroke="#d93025" stroke-width="2.5"/>
+<circle cx="27" cy="179" r="11" fill="#d93025"/><text x="27" y="184" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
+<rect x="687" y="179" width="106" height="36" rx="6" fill="none" stroke="#d93025" stroke-width="2.5"/>
+<circle cx="687" cy="179" r="11" fill="#d93025"/><text x="687" y="184" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">4</text>
+</svg></g>
+<text x="20" y="512" font-size="14" font-weight="bold" fill="#111">What to do (numbers match the red marks):</text>
+<circle cx="32" cy="531" r="9" fill="#d93025"/><text x="32" y="535" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
+<text x="50" y="536" font-size="13" fill="#222">Log in (first time admin / admin, then set a new password). Click your avatar (round letter, top right) -&gt; My</text>
+<text x="50" y="556" font-size="13" fill="#222">Account.</text>
+<circle cx="32" cy="577" r="9" fill="#d93025"/><text x="32" y="581" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
+<text x="50" y="582" font-size="13" fill="#222">Tab  Security.</text>
+<circle cx="32" cy="603" r="9" fill="#d93025"/><text x="32" y="607" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
+<text x="50" y="608" font-size="13" fill="#222">Generate Tokens:  Name = jenkins ,  Type = User Token ,  Expires = No expiration  (or 90 days).</text>
+<circle cx="32" cy="629" r="9" fill="#d93025"/><text x="32" y="633" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">4</text>
+<text x="50" y="634" font-size="13" fill="#222">Click  Generate  and COPY the token (squ_...). It is shown only once. You will store it in Jenkins (Part 12).</text>
+</svg>

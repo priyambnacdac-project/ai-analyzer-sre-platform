@@ -1,0 +1,84 @@
+# hello-app: 2 pods + a normal Service + a HEADLESS Service for DNS round-robin.
+# __DOCKERHUB_USER__ and __IMAGE_TAG__ are replaced by Jenkins (or by you with sed, see docs/STEP-BY-STEP.md).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hello-app
+  namespace: sre-demo
+  labels: { app.kubernetes.io/name: hello-app }
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app.kubernetes.io/name: hello-app }
+  template:
+    metadata:
+      labels: { app.kubernetes.io/name: hello-app }
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile: { type: RuntimeDefault }
+      topologySpreadConstraints:          # spread the 2 pods over different nodes when possible
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels: { app.kubernetes.io/name: hello-app }
+      containers:
+        - name: hello-app
+          image: docker.io/__DOCKERHUB_USER__/hello-app:__IMAGE_TAG__
+          imagePullPolicy: IfNotPresent
+          ports:
+            - { name: http, containerPort: 8080 }
+          env:
+            - name: POD_NAME
+              valueFrom: { fieldRef: { fieldPath: metadata.name } }
+            - { name: ERROR_RATE, value: "0" }          # 0.0-1.0 = fraction of "/" calls answered with HTTP 500
+            - { name: EXTRA_LATENCY_MS, value: "0" }    # artificial delay for "/"
+          readinessProbe:
+            httpGet: { path: /healthz, port: http }
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: { path: /healthz, port: http }
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          resources:
+            requests: { cpu: 50m, memory: 64Mi }
+            limits: { memory: 128Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: ["ALL"] }
+          volumeMounts:
+            - { name: tmp, mountPath: /tmp }
+      volumes:
+        - name: tmp
+          emptyDir: {}
+---
+# Normal Service: kube-proxy picks a pod.
+apiVersion: v1
+kind: Service
+metadata:
+  name: hello-app
+  namespace: sre-demo
+  labels: { app.kubernetes.io/name: hello-app }
+spec:
+  type: ClusterIP
+  selector: { app.kubernetes.io/name: hello-app }
+  ports:
+    - { name: http, port: 80, targetPort: http }
+---
+# HEADLESS Service (clusterIP: None): cluster DNS answers with the IPs of ALL ready hello pods and rotates their order
+# on every query => DNS round-robin across exactly the two hello pods.
+# Clients use:  hello-app-headless.sre-demo.svc.cluster.local
+apiVersion: v1
+kind: Service
+metadata:
+  name: hello-app-headless
+  namespace: sre-demo
+  labels: { app.kubernetes.io/name: hello-app }
+spec:
+  clusterIP: None
+  selector: { app.kubernetes.io/name: hello-app }
+  ports:
+    - { name: http, port: 8080, targetPort: http }

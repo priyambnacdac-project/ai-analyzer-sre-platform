@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="706" viewBox="0 0 960 706" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+<rect width="960" height="706" fill="#f4f5f7"/>
+<text x="20" y="30" font-size="19" font-weight="bold" fill="#111">Figure 23 - Prometheus: check that everything is connected (Targets and Alerts)</text>
+<text x="20" y="51" font-size="12" fill="#8a1c14">Schematic mock-up (not a real screenshot): your version of the tool may look slightly different, look for the same names.</text>
+<g transform="translate(20,64)">
+<rect width="920" height="434" rx="8" fill="#fff" stroke="#9aa3ad"/>
+<rect width="920" height="34" rx="8" fill="#e5e7eb"/><rect y="26" width="920" height="8" fill="#e5e7eb"/>
+<circle cx="16" cy="17.0" r="5.5" fill="#ff5f57"/>
+<circle cx="34" cy="17.0" r="5.5" fill="#febc2e"/>
+<circle cx="52" cy="17.0" r="5.5" fill="#28c840"/>
+<rect x="84" y="6" width="816" height="22" rx="11" fill="#fff" stroke="#cfd4da"/>
+<text x="100" y="21" font-size="12" fill="#555">http://prometheus.sre.local/targets</text>
+<svg x="0" y="34" width="920" height="400" viewBox="0 0 920 400" overflow="hidden">
+<rect x="0" y="0" width="920" height="48" rx="0" fill="#e6522c" stroke="none" stroke-width="1"/>
+<text x="16" y="29.0" font-size="15" font-weight="bold" fill="#fff" text-anchor="start">Prometheus</text>
+<text x="904" y="29.0" font-size="12" font-weight="normal" fill="#d6dbe2" text-anchor="end">Alerts   Graph   Status v   Help</text>
+<text x="20" y="90" font-size="20" font-weight="600" fill="#222" text-anchor="start">Targets</text>
+<rect x="20" y="112" width="880" height="46" rx="5" fill="#fff" stroke="#cfd4da" stroke-width="1"/>
+<text x="34" y="132" font-size="13" font-weight="bold" fill="#222" text-anchor="start">hello-app (2/2 up)</text>
+<text x="34" y="150" font-size="12" font-weight="normal" fill="#666" text-anchor="start">10.244.1.5:8080   10.244.2.4:8080</text>
+<rect x="820" y="122" width="60" height="26" rx="5" fill="#1a7f37" stroke="#1a7f37" stroke-width="1"/>
+<text x="850.0" y="140.0" font-size="13" font-weight="600" fill="#fff" text-anchor="middle">UP</text>
+<rect x="20" y="168" width="880" height="46" rx="5" fill="#fff" stroke="#cfd4da" stroke-width="1"/>
+<text x="34" y="188" font-size="13" font-weight="bold" fill="#222" text-anchor="start">ai-analyzer-portal (1/1 up)</text>
+<text x="34" y="206" font-size="12" font-weight="normal" fill="#666" text-anchor="start">10.244.1.6:9100</text>
+<rect x="820" y="178" width="60" height="26" rx="5" fill="#1a7f37" stroke="#1a7f37" stroke-width="1"/>
+<text x="850.0" y="196.0" font-size="13" font-weight="600" fill="#fff" text-anchor="middle">UP</text>
+<rect x="20" y="224" width="880" height="46" rx="5" fill="#fff" stroke="#cfd4da" stroke-width="1"/>
+<text x="34" y="244" font-size="13" font-weight="bold" fill="#222" text-anchor="start">kubernetes-cadvisor (3/3 up)</text>
+<text x="34" y="262" font-size="12" font-weight="normal" fill="#666" text-anchor="start">3 nodes</text>
+<rect x="820" y="234" width="60" height="26" rx="5" fill="#1a7f37" stroke="#1a7f37" stroke-width="1"/>
+<text x="850.0" y="252.0" font-size="13" font-weight="600" fill="#fff" text-anchor="middle">UP</text>
+<rect x="20" y="280" width="880" height="46" rx="5" fill="#fff" stroke="#cfd4da" stroke-width="1"/>
+<text x="34" y="300" font-size="13" font-weight="bold" fill="#222" text-anchor="start">kube-state-metrics (1/1 up)</text>
+<text x="34" y="318" font-size="12" font-weight="normal" fill="#666" text-anchor="start">kube-state-metrics.monitoring.svc:8080</text>
+<rect x="820" y="290" width="60" height="26" rx="5" fill="#1a7f37" stroke="#1a7f37" stroke-width="1"/>
+<text x="850.0" y="308.0" font-size="13" font-weight="600" fill="#fff" text-anchor="middle">UP</text>
+<rect x="20" y="350" width="880" height="36" rx="6" fill="#fff8c5" stroke="#d4a72c" stroke-width="1"/>
+<text x="34" y="373" font-size="13" font-weight="normal" fill="#222" text-anchor="start">Alerts: 10 rules, 0 firing   (green = inactive)</text>
+<rect x="17" y="69" width="86" height="32" rx="6" fill="none" stroke="#d93025" stroke-width="2.5"/>
+<circle cx="17" cy="69" r="11" fill="#d93025"/><text x="17" y="74" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
+<rect x="17" y="109" width="886" height="220" rx="6" fill="none" stroke="#d93025" stroke-width="2.5"/>
+<circle cx="17" cy="109" r="11" fill="#d93025"/><text x="17" y="114" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
+<rect x="17" y="347" width="886" height="42" rx="6" fill="none" stroke="#d93025" stroke-width="2.5"/>
+<circle cx="17" cy="347" r="11" fill="#d93025"/><text x="17" y="352" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
+</svg></g>
+<text x="20" y="532" font-size="14" font-weight="bold" fill="#111">What to do (numbers match the red marks):</text>
+<circle cx="32" cy="551" r="9" fill="#d93025"/><text x="32" y="555" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
+<text x="50" y="556" font-size="13" fill="#222">Top menu  Status -&gt; Targets.  Every row must show  UP  (green):  hello-app (2 targets), ai-analyzer-portal,</text>
+<text x="50" y="576" font-size="13" fill="#222">kubernetes-cadvisor, kube-state-metrics, prometheus.</text>
+<circle cx="32" cy="597" r="9" fill="#d93025"/><text x="32" y="601" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
+<text x="50" y="602" font-size="13" fill="#222">Red  DOWN  with an error text: read the error; typical cause is a pod that is not Running yet.</text>
+<circle cx="32" cy="623" r="9" fill="#d93025"/><text x="32" y="627" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
+<text x="50" y="628" font-size="13" fill="#222">Top menu  Alerts  shows all rules:  green = inactive,  yellow = pending,  red = FIRING (these are sent to</text>
+<text x="50" y="648" font-size="13" fill="#222">Alertmanager and PagerDuty).</text>
+<circle cx="32" cy="669" r="9" fill="#d93025"/><text x="32" y="673" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">4</text>
+<text x="50" y="674" font-size="13" fill="#222">Top menu  Graph : type a query such as  up  and press Execute to test any metric.</text>
+</svg>

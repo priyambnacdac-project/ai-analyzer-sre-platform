@@ -1,0 +1,28 @@
+# 1 control-plane + 2 workers (so the two hello pods can land on different nodes)
+#  - ports 80/443 of the VM -> the ingress controller (this is what gives every tool a URL like http://jenkins.sre.local)
+#  - port 8081 of the VM    -> NodePort 30080 (the portal, a second way in)
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+nodes:
+  - role: control-plane
+    kubeadmConfigPatches:
+      - |
+        kind: InitConfiguration
+        nodeRegistration:
+          kubeletExtraArgs:
+            node-labels: "ingress-ready=true"       # the ingress controller runs on this node
+    extraPortMappings:
+      - containerPort: 80
+        hostPort: 80
+        listenAddress: "127.0.0.1"                  # only the VM itself; use "0.0.0.0" to reach the URLs from your real computer too
+        protocol: TCP
+      - containerPort: 443
+        hostPort: 443
+        listenAddress: "127.0.0.1"
+        protocol: TCP
+      - containerPort: 30080
+        hostPort: 8081
+        listenAddress: "127.0.0.1"
+        protocol: TCP
+  - role: worker
+  - role: worker

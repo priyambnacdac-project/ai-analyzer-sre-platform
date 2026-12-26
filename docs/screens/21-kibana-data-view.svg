@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="756" viewBox="0 0 960 756" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+<rect width="960" height="756" fill="#f4f5f7"/>
+<text x="20" y="30" font-size="19" font-weight="bold" fill="#111">Figure 21 - Kibana: create the Data View for the pod logs</text>
+<text x="20" y="51" font-size="12" fill="#8a1c14">Schematic mock-up (not a real screenshot): your version of the tool may look slightly different, look for the same names.</text>
+<g transform="translate(20,64)">
+<rect width="920" height="464" rx="8" fill="#fff" stroke="#9aa3ad"/>
+<rect width="920" height="34" rx="8" fill="#e5e7eb"/><rect y="26" width="920" height="8" fill="#e5e7eb"/>
+<circle cx="16" cy="17.0" r="5.5" fill="#ff5f57"/>
+<circle cx="34" cy="17.0" r="5.5" fill="#febc2e"/>
+<circle cx="52" cy="17.0" r="5.5" fill="#28c840"/>
+<rect x="84" y="6" width="816" height="22" rx="11" fill="#fff" stroke="#cfd4da"/>
+<text x="100" y="21" font-size="12" fill="#555">http://kibana.sre.local/app/management/kibana/dataViews</text>
+<svg x="0" y="34" width="920" height="430" viewBox="0 0 920 430" overflow="hidden">
+<rect x="0" y="0" width="920" height="48" rx="0" fill="#1f3a5f" stroke="none" stroke-width="1"/>
+<text x="16" y="29.0" font-size="15" font-weight="bold" fill="#fff" text-anchor="start">elastic  Kibana</text>
+<text x="904" y="29.0" font-size="12" font-weight="normal" fill="#d6dbe2" text-anchor="end">Stack Management</text>
+<rect x="0" y="48" width="230" height="382" rx="0" fill="#f6f7f9" stroke="#dfe3e8" stroke-width="1"/>
+<text x="14" y="76" font-size="12" font-weight="bold" fill="#666" text-anchor="start">Kibana</text>
+<text x="16" y="102" font-size="13" font-weight="normal" fill="#333" text-anchor="start">Index Management</text>
+<rect x="6" y="115" width="218" height="26" rx="5" fill="#e3ecfd" stroke="none" stroke-width="1"/>
+<text x="16" y="132" font-size="13" font-weight="600" fill="#1d4ed8" text-anchor="start">Data Views</text>
+<text x="16" y="162" font-size="13" font-weight="normal" fill="#333" text-anchor="start">Saved Objects</text>
+<text x="16" y="192" font-size="13" font-weight="normal" fill="#333" text-anchor="start">Spaces</text>
+<text x="260" y="92" font-size="20" font-weight="600" fill="#222" text-anchor="start">Create data view</text>
+<text x="260" y="124" font-size="12" font-weight="600" fill="#444" text-anchor="start">Name</text>
+<rect x="260" y="130" width="300" height="30" rx="4" fill="#fff" stroke="#9aa3ad" stroke-width="1"/>
+<text x="268" y="150.0" font-size="13" font-weight="normal" fill="#222" text-anchor="start">Pod logs</text>
+<text x="260" y="184" font-size="12" font-weight="600" fill="#444" text-anchor="start">Index pattern</text>
+<rect x="260" y="190" width="300" height="30" rx="4" fill="#fff" stroke="#9aa3ad" stroke-width="1"/>
+<text x="268" y="210.0" font-size="13" font-weight="normal" fill="#222" text-anchor="start">filebeat-*</text>
+<text x="260" y="244" font-size="12" font-weight="600" fill="#444" text-anchor="start">Timestamp field</text>
+<rect x="260" y="250" width="300" height="30" rx="4" fill="#fff" stroke="#9aa3ad" stroke-width="1"/>
+<text x="268" y="270.0" font-size="13" font-weight="normal" fill="#222" text-anchor="start">@timestamp</text>
+<text x="542" y="270.0" font-size="12" font-weight="bold" fill="#555" text-anchor="start">v</text>
+<rect x="600" y="130" width="290" height="150" rx="6" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<text x="614" y="156" font-size="13" font-weight="bold" fill="#222" text-anchor="start">Matching sources</text>
+<text x="614" y="180" font-size="12" font-weight="normal" fill="#444" text-anchor="start">.ds-filebeat-8.15.0-...</text>
+<text x="614" y="200" font-size="12" font-weight="normal" fill="#1a7f37" text-anchor="start">1 source matches</text>
+<rect x="260" y="320" width="190" height="32" rx="5" fill="#2563eb" stroke="#2563eb" stroke-width="1"/>
+<text x="355.0" y="341.0" font-size="13" font-weight="600" fill="#fff" text-anchor="middle">Save data view to Kibana</text>
+<rect x="3" y="112" width="224" height="32" rx="6" fill="none" stroke="#d93025" stroke-width="2.5"/>
+<circle cx="210" cy="128.0" r="11" fill="#d93025"/><text x="210" y="133.0" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
+<rect x="257" y="127" width="306" height="96" rx="6" fill="none" stroke="#d93025" stroke-width="2.5"/>
+<circle cx="570" cy="130" r="11" fill="#d93025"/><text x="570" y="135" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
+<rect x="257" y="317" width="196" height="38" rx="6" fill="none" stroke="#d93025" stroke-width="2.5"/>
+<circle cx="257" cy="317" r="11" fill="#d93025"/><text x="257" y="322" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">4</text>
+<rect x="7" y="7" width="6" height="6" rx="6" fill="none" stroke="#d93025" stroke-width="2.5"/>
+<circle cx="24" cy="24" r="11" fill="#d93025"/><text x="24" y="29" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
+</svg></g>
+<text x="20" y="562" font-size="14" font-weight="bold" fill="#111">What to do (numbers match the red marks):</text>
+<circle cx="32" cy="581" r="9" fill="#d93025"/><text x="32" y="585" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
+<text x="50" y="586" font-size="13" fill="#222">Log in as  elastic  (password: kubectl -n logging get secret logging-es-es-elastic-user -o go-</text>
+<text x="50" y="606" font-size="13" fill="#222">template='{{.data.elastic | base64decode}}').</text>
+<circle cx="32" cy="627" r="9" fill="#d93025"/><text x="32" y="631" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
+<text x="50" y="632" font-size="13" fill="#222">Menu (three lines, top left) -&gt; Management -&gt; Stack Management -&gt; (Kibana section) Data Views -&gt; Create data</text>
+<text x="50" y="652" font-size="13" fill="#222">view.</text>
+<circle cx="32" cy="673" r="9" fill="#d93025"/><text x="32" y="677" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
+<text x="50" y="678" font-size="13" fill="#222">Name:  Pod logs .  Index pattern:  filebeat-*  (the box on the right must show matching sources).  Timestamp</text>
+<text x="50" y="698" font-size="13" fill="#222">field:  @timestamp.</text>
+<circle cx="32" cy="719" r="9" fill="#d93025"/><text x="32" y="723" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">4</text>
+<text x="50" y="724" font-size="13" fill="#222">Click  Save data view to Kibana.  Then Menu -&gt; Analytics -&gt; Discover to read the logs.</text>
+</svg>

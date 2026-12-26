@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="716" viewBox="0 0 960 716" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+<rect width="960" height="716" fill="#f4f5f7"/>
+<text x="20" y="30" font-size="19" font-weight="bold" fill="#111">Figure 16 - Jenkins job: paste a pipeline script directly (used for the learning pipelines 01-04)</text>
+<text x="20" y="51" font-size="12" fill="#8a1c14">Schematic mock-up (not a real screenshot): your version of the tool may look slightly different, look for the same names.</text>
+<g transform="translate(20,64)">
+<rect width="920" height="464" rx="8" fill="#fff" stroke="#9aa3ad"/>
+<rect width="920" height="34" rx="8" fill="#e5e7eb"/><rect y="26" width="920" height="8" fill="#e5e7eb"/>
+<circle cx="16" cy="17.0" r="5.5" fill="#ff5f57"/>
+<circle cx="34" cy="17.0" r="5.5" fill="#febc2e"/>
+<circle cx="52" cy="17.0" r="5.5" fill="#28c840"/>
+<rect x="84" y="6" width="816" height="22" rx="11" fill="#fff" stroke="#cfd4da"/>
+<text x="100" y="21" font-size="12" fill="#555">http://jenkins.sre.local/job/ai-analyzer-platform/configure</text>
+<svg x="0" y="34" width="920" height="430" viewBox="0 0 920 430" overflow="hidden">
+<rect x="0" y="0" width="920" height="48" rx="0" fill="#335061" stroke="none" stroke-width="1"/>
+<text x="16" y="29.0" font-size="15" font-weight="bold" fill="#fff" text-anchor="start">Jenkins</text>
+<text x="904" y="29.0" font-size="12" font-weight="normal" fill="#d6dbe2" text-anchor="end">admin   |   log out</text>
+<rect x="0" y="48" width="200" height="382" rx="0" fill="#f6f7f9" stroke="#dfe3e8" stroke-width="1"/>
+<text x="14" y="76" font-size="12" font-weight="bold" fill="#666" text-anchor="start">Configure</text>
+<text x="16" y="102" font-size="13" font-weight="normal" fill="#333" text-anchor="start">General</text>
+<text x="16" y="132" font-size="13" font-weight="normal" fill="#333" text-anchor="start">Triggers</text>
+<rect x="6" y="145" width="188" height="26" rx="5" fill="#e3ecfd" stroke="none" stroke-width="1"/>
+<text x="16" y="162" font-size="13" font-weight="600" fill="#1d4ed8" text-anchor="start">Pipeline</text>
+<text x="16" y="192" font-size="13" font-weight="normal" fill="#333" text-anchor="start">Advanced</text>
+<text x="230" y="92" font-size="20" font-weight="600" fill="#222" text-anchor="start">Pipeline</text>
+<text x="230" y="124" font-size="12" font-weight="600" fill="#444" text-anchor="start">Definition</text>
+<rect x="230" y="130" width="320" height="30" rx="4" fill="#fff" stroke="#9aa3ad" stroke-width="1"/>
+<text x="238" y="150.0" font-size="13" font-weight="normal" fill="#222" text-anchor="start">Pipeline script</text>
+<text x="532" y="150.0" font-size="12" font-weight="bold" fill="#555" text-anchor="start">v</text>
+<text x="230" y="184" font-size="12" font-weight="600" fill="#444" text-anchor="start">Script</text>
+<rect x="230" y="190" width="650" height="150" rx="4" fill="#fff" stroke="#9aa3ad" stroke-width="1"/>
+<text x="238" y="210" font-size="12" font-weight="normal" fill="#222" text-anchor="start">pipeline {</text>
+<text x="238" y="226" font-size="12" font-weight="normal" fill="#222" text-anchor="start">  agent { kubernetes { namespace 'cicd' ... } }</text>
+<text x="238" y="242" font-size="12" font-weight="normal" fill="#222" text-anchor="start">  stages {</text>
+<text x="238" y="258" font-size="12" font-weight="normal" fill="#222" text-anchor="start">    stage('Hello') { steps { sh 'echo hello from a pod' } }</text>
+<text x="238" y="274" font-size="12" font-weight="normal" fill="#222" text-anchor="start">  }</text>
+<text x="238" y="290" font-size="12" font-weight="normal" fill="#222" text-anchor="start">}</text>
+<rect x="230" y="368" width="80" height="32" rx="5" fill="#2563eb" stroke="#2563eb" stroke-width="1"/>
+<text x="270.0" y="389.0" font-size="13" font-weight="600" fill="#fff" text-anchor="middle">Save</text>
+<rect x="3" y="142" width="194" height="32" rx="6" fill="none" stroke="#d93025" stroke-width="2.5"/>
+<circle cx="180" cy="158.0" r="11" fill="#d93025"/><text x="180" y="163.0" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
+<rect x="227" y="127" width="326" height="36" rx="6" fill="none" stroke="#d93025" stroke-width="2.5"/>
+<circle cx="227" cy="127" r="11" fill="#d93025"/><text x="227" y="132" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
+<rect x="227" y="187" width="656" height="156" rx="6" fill="none" stroke="#d93025" stroke-width="2.5"/>
+<circle cx="227" cy="187" r="11" fill="#d93025"/><text x="227" y="192" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
+<rect x="227" y="365" width="86" height="38" rx="6" fill="none" stroke="#d93025" stroke-width="2.5"/>
+<circle cx="227" cy="365" r="11" fill="#d93025"/><text x="227" y="370" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">4</text>
+</svg></g>
+<text x="20" y="562" font-size="14" font-weight="bold" fill="#111">What to do (numbers match the red marks):</text>
+<circle cx="32" cy="581" r="9" fill="#d93025"/><text x="32" y="585" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
+<text x="50" y="586" font-size="13" fill="#222">In the job configuration scroll to the section  Pipeline  (left menu of the page: 'Pipeline').</text>
+<circle cx="32" cy="607" r="9" fill="#d93025"/><text x="32" y="611" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
+<text x="50" y="612" font-size="13" fill="#222">Definition =  Pipeline script.</text>
+<circle cx="32" cy="633" r="9" fill="#d93025"/><text x="32" y="637" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
+<text x="50" y="638" font-size="13" fill="#222">Paste the content of the file  jenkins/01-test-agent.Jenkinsfile  (later 02, 03, 04) into the big Script box.</text>
+<text x="50" y="658" font-size="13" fill="#222">Edit the lines marked CHANGE-ME first.</text>
+<circle cx="32" cy="679" r="9" fill="#d93025"/><text x="32" y="683" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">4</text>
+<text x="50" y="684" font-size="13" fill="#222">Click  Save  and then  Build Now  (left menu of the job page). Open the build number -&gt; Console Output.</text>
+</svg>

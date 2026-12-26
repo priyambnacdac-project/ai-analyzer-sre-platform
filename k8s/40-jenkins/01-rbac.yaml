@@ -1,0 +1,37 @@
+# 1) "jenkins" = the Jenkins server itself: may create/delete build (agent) pods in namespace cicd.
+apiVersion: v1
+kind: ServiceAccount
+metadata: { name: jenkins, namespace: cicd }
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: { name: jenkins-agent-manager, namespace: cicd }
+rules:
+  - apiGroups: [""]
+    resources: [pods, pods/exec]
+    verbs: [create, delete, get, list, patch, update, watch]
+  - apiGroups: [""]
+    resources: [pods/log]
+    verbs: [get, list, watch]
+  - apiGroups: [""]
+    resources: [events]
+    verbs: [watch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: { name: jenkins-agent-manager, namespace: cicd }
+roleRef: { apiGroup: rbac.authorization.k8s.io, kind: Role, name: jenkins-agent-manager }
+subjects:
+  - { kind: ServiceAccount, name: jenkins, namespace: cicd }
+---
+# 2) "jenkins-agent" = identity of the build pods. It may deploy ONLY inside namespace sre-demo (built-in ClusterRole "edit").
+apiVersion: v1
+kind: ServiceAccount
+metadata: { name: jenkins-agent, namespace: cicd }
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: { name: jenkins-agent-deployer, namespace: sre-demo }
+roleRef: { apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: edit }
+subjects:
+  - { kind: ServiceAccount, name: jenkins-agent, namespace: cicd }

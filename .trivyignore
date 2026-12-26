@@ -1,0 +1,3 @@
+# Add CVE ids here ONLY after reviewing them, one per line, with a comment explaining why.
+# Example:
+# CVE-2024-12345   # not exploitable: library function not used by our app

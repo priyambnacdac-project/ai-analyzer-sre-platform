@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: sonarqube-db
+  namespace: cicd
+type: Opaque
+data:
+  jdbc-password: BASE64_OF_PASSWORD       # echo -n 'YourPassword' | base64

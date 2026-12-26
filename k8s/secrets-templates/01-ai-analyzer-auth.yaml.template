@@ -1,0 +1,13 @@
+# Login of the Application AI Analyzer Portal.  COPY this file out of the repository (see docs/STEP-BY-STEP.md Part 6),
+# replace every BASE64_OF_... with the base64 of your value, then:  kubectl apply -f <your copy>
+# NEVER commit your filled-in copy to GitHub: base64 is only an encoding, anybody can decode it.
+apiVersion: v1
+kind: Secret
+metadata:
+  name: ai-analyzer-auth
+  namespace: sre-demo
+type: Opaque
+data:
+  username: BASE64_OF_USERNAME        # echo -n 'analyzer' | base64
+  password: BASE64_OF_PASSWORD        # echo -n 'YourPassword' | base64
+  secret-key: BASE64_OF_RANDOM_KEY    # openssl rand -hex 24 | tr -d '\n' | base64 -w0
