@@ -13,7 +13,7 @@ Menu names in real tools move a little between versions: look for the same words
 
 > **Sizing:** the VM needs **12 GB RAM or more**, **4+ CPUs**, **80 GB disk**; the real computer 16 GB RAM or more (24-32 GB is comfortable). With less RAM skip **Part 9 (logging)** first.
 >
-> * **All commands are typed inside the Ubuntu VM** in a terminal (Ctrl+Alt+T). Web UIs are opened with **Firefox inside the VM** at their own URLs such as `http://jenkins.sre.local` (set up in Part 5; the complete list is in `docs/URLS.md`).
+> * **All commands are typed inside the Ubuntu VM** in a terminal (Ctrl+Alt+T). Web UIs are opened with **Firefox inside the VM** at their own URLs such as `http://jenkins.cdac.local` (set up in Part 5; the complete list is in `docs/URLS.md`).
 > * Lines starting with `#` are comments. Run commands from the project folder (`~/ai-analyzer-sre-platform`) unless told otherwise.
 > * Replace `YOUR_...`, `CHOOSE-A-PASSWORD`, `PASTE_...` with your own values. Keep a text file with all your passwords and tokens.
 > * Where each tool lives (VM / online account / inside Kubernetes): `README.md`.
@@ -362,14 +362,14 @@ If Trivy reports a vulnerability **with a fix**: raise the version in `apps/.../
 
 ## Part 5 - Create the local Kubernetes cluster
 ```bash
-kind create cluster --name sre-local --config kind/kind-config.yaml --image kindest/node:v1.30.8
+kind create cluster --name cdac.local --config kind/kind-config.yaml --image kindest/node:v1.30.8
 ```
 (If it says the image is not found, run it without `--image kindest/node:v1.30.8`.) Check:
 ```bash
-kubectl cluster-info --context kind-sre-local
+kubectl cluster-info --context kind-cdac.local
 kubectl get nodes                                    # 3 nodes, all Ready (1 control-plane + 2 workers)
-kubectl config current-context                       # kind-sre-local
-docker ps --format '{{.Names}}'                      # the 3 nodes are Docker containers: sre-local-control-plane, sre-local-worker, sre-local-worker2
+kubectl config current-context                       # kind-cdac.local
+docker ps --format '{{.Names}}'                      # the 3 nodes are Docker containers: cdac.local-control-plane, cdac.local-worker, cdac.local-worker2
 ```
 `kind/kind-config.yaml` maps the VM's ports **80 and 443** to the cluster (for the URLs below) and NodePort 30080 to **http://localhost:8081** (a second way to open the portal).
 
@@ -386,9 +386,9 @@ kubectl get ingressclass                             # nginx
 ### 5.3 Teach the VM the names
 These are **local names** (not internet domains): you tell Ubuntu that they all mean "this VM" by adding one line to `/etc/hosts`:
 ```bash
-echo "127.0.0.1 jenkins.sre.local sonarqube.sre.local grafana.sre.local prometheus.sre.local alertmanager.sre.local kibana.sre.local portal.sre.local hello.sre.local" | sudo tee -a /etc/hosts
-getent hosts jenkins.sre.local                       # 127.0.0.1  jenkins.sre.local
-curl -s -o /dev/null -w 'ingress answers with HTTP %{http_code}\n' http://jenkins.sre.local       # 404 now = the front door works; no tool is behind it yet
+echo "127.0.0.1 jenkins.cdac.local sonarqube.cdac.local grafana.cdac.local prometheus.cdac.local alertmanager.cdac.local kibana.cdac.local portal.cdac.local hello.cdac.local" | sudo tee -a /etc/hosts
+getent hosts jenkins.cdac.local                       # 127.0.0.1  jenkins.cdac.local
+curl -s -o /dev/null -w 'ingress answers with HTTP %{http_code}\n' http://jenkins.cdac.local       # 404 now = the front door works; no tool is behind it yet
 ```
 After you install each tool (Parts 7-12) its URL starts working. **All URLs:** `docs/URLS.md`.
 
@@ -446,7 +446,7 @@ less k8s/50-apps/hello-app.yaml          # q quits. Find: replicas: 2, the two S
 ```bash
 sed -e "s|__DOCKERHUB_USER__|$DH|g" -e "s|__IMAGE_TAG__|v1|g" k8s/50-apps/hello-app.yaml          | kubectl apply -f -
 sed -e "s|__DOCKERHUB_USER__|$DH|g" -e "s|__IMAGE_TAG__|v1|g" k8s/50-apps/ai-analyzer-portal.yaml | kubectl apply -f -
-kubectl apply -f k8s/50-apps/ingress.yaml                 # the URLs portal.sre.local and hello.sre.local (needs the ingress controller of Part 5)
+kubectl apply -f k8s/50-apps/ingress.yaml                 # the URLs portal.cdac.local and hello.cdac.local (needs the ingress controller of Part 5)
 kubectl -n sre-demo get pods -o wide -w              # hello-app x2 and ai-analyzer-portal x1 become Running 1/1 (portal ~1 min), then Ctrl+C
 kubectl -n sre-demo get svc,pvc                      # Services and the PVC ai-analyzer-data = Bound
 ```
@@ -463,7 +463,7 @@ kubectl -n sre-demo run dns-test --rm -i --restart=Never --image=busybox:1.36 --
 ```
 You see both IPs in changing order and replies alternating between the two pod names. The *headless* Service (`clusterIP: None`) makes cluster DNS answer with all ready hello pods and rotate the order. Only hello pods are behind that name.
 
-**Portal:** open **http://portal.sre.local** in Firefox (the ingress file `k8s/50-apps/ingress.yaml` was applied together with the apps; `http://localhost:8081` works too) and log in with the portal user/password of Part 6. (Reports need Prometheus: next part.) The hello app answers at **http://hello.sre.local** (through its normal Service).
+**Portal:** open **http://portal.cdac.local** in Firefox (the ingress file `k8s/50-apps/ingress.yaml` was applied together with the apps; `http://localhost:8081` works too) and log in with the portal user/password of Part 6. (Reports need Prometheus: next part.) The hello app answers at **http://hello.cdac.local** (through its normal Service).
 
 ## Part 8 - Monitoring: Prometheus, Alertmanager, Grafana (and connect them by hand)
 **8.1 Install** (plain YAML files; read them: `02` what to scrape, `03` alert rules, `05` the PagerDuty receiver):
@@ -475,9 +475,9 @@ kubectl -n monitoring get pods -w                    # all Running 1/1, then Ctr
 
 | Tool | URL | Login |
 |---|---|---|
-| Prometheus | http://prometheus.sre.local | none |
-| Alertmanager | http://alertmanager.sre.local | none |
-| Grafana | http://grafana.sre.local | your Grafana user/password (Part 6) |
+| Prometheus | http://prometheus.cdac.local | none |
+| Alertmanager | http://alertmanager.cdac.local | none |
+| Grafana | http://grafana.cdac.local | your Grafana user/password (Part 6) |
 
 ```bash
 kubectl -n monitoring get ingress                    # lists the three hosts
@@ -515,7 +515,7 @@ kubectl -n elastic-system get pods -w                # elastic-operator-0 Runnin
 kubectl apply -f k8s/20-logging/
 kubectl -n logging get elasticsearch,kibana,beat     # repeat every minute until HEALTH is green (about 5 minutes)
 ```
-Password of the user `elastic`. Kibana is at **http://kibana.sre.local** (user `elastic`; file `k8s/20-logging/04-ingress.yaml`):
+Password of the user `elastic`. Kibana is at **http://kibana.cdac.local** (user `elastic`; file `k8s/20-logging/04-ingress.yaml`):
 ```bash
 kubectl -n logging get secret logging-es-es-elastic-user -o go-template='{{.data.elastic | base64decode}}'; echo
 ```
@@ -525,7 +525,7 @@ Create the Data View (**Figure 21**), then read the logs of the three pods in Di
 ![Figure 22](screens/22-kibana-discover.png)
 
 ## Part 10 - Use the Application AI Analyzer Portal
-Open **http://portal.sre.local**, log in, choose window `15m`, press **Generate report**. You get SLI, SLO and SLA status, error budget (allowed, consumed, remaining, burn rate) per pod and overall, p95 latency, restarts, memory, the pod IPs behind the DNS name and a short narrative from a small local language model (flan-t5-small). The numbers are calculated by normal code from Prometheus data; the model only writes the sentence (it is tiny: treat it as a hint). The first report is slower (model loading).
+Open **http://portal.cdac.local**, log in, choose window `15m`, press **Generate report**. You get SLI, SLO and SLA status, error budget (allowed, consumed, remaining, burn rate) per pod and overall, p95 latency, restarts, memory, the pod IPs behind the DNS name and a short narrative from a small local language model (flan-t5-small). The numbers are calculated by normal code from Prometheus data; the model only writes the sentence (it is tiny: treat it as a hint). The first report is slower (model loading).
 
 **Prove the data lives in the PVC:**
 ```bash
@@ -540,7 +540,7 @@ kubectl apply -f k8s/30-sonarqube/
 kubectl -n cicd get pods -w                          # sonarqube-db-0 Running, then sonarqube-... 1/1 (3-8 minutes), Ctrl+C
 kubectl -n cicd logs deploy/sonarqube --tail=5       # "SonarQube is operational"
 ```
-Open **http://sonarqube.sre.local** (Ingress `k8s/30-sonarqube/03-ingress.yaml`).
+Open **http://sonarqube.cdac.local** (Ingress `k8s/30-sonarqube/03-ingress.yaml`).
 1. Log in `admin` / `admin`, set a **new password** (write it down).
 2. Create the project (**Figure 10**): display name `Application AI Analyzer Platform`, **key `ai-analyzer-sre-platform`**, main branch `master`.
 3. Generate the token for Jenkins (**Figure 9**) and copy it.
@@ -555,7 +555,7 @@ kubectl apply -f k8s/40-jenkins/
 kubectl -n cicd get pods -w                          # jenkins-... 1/1 (about 2 minutes), Ctrl+C
 kubectl -n cicd exec deploy/jenkins -c jenkins -- cat /var/jenkins_home/secrets/initialAdminPassword      # the unlock password
 ```
-**12.2 Open Jenkins at http://jenkins.sre.local**, unlock it, install the suggested plugins and create your admin user (**Figure 11**). In the last step *Instance Configuration* set the Jenkins URL to `http://jenkins.sre.local/`.
+**12.2 Open Jenkins at http://jenkins.cdac.local**, unlock it, install the suggested plugins and create your admin user (**Figure 11**). In the last step *Instance Configuration* set the Jenkins URL to `http://jenkins.cdac.local/`.
 
 ![Figure 11](screens/11-jenkins-unlock.png)
 
@@ -584,7 +584,7 @@ In the job -> **Configure -> Pipeline -> Definition "Pipeline script"** (**Figur
 |---|---|---|
 | 1 | `jenkins/01-test-agent.Jenkinsfile` | Jenkins starts a build pod (`kubectl -n cicd get pods -w` in another terminal) and prints the pods of `sre-demo`. Green build = Jenkins <-> Kubernetes works. |
 | 2 | `jenkins/02-git-and-tests.Jenkinsfile` | edit the GitHub URL. Jenkins clones branch `master` and runs the unit tests. Green = Jenkins <-> GitHub works. |
-| 3 | `jenkins/03-sonarqube.Jenkinsfile` | edit the URL. Adds the SonarQube scan. Open http://sonarqube.sre.local: the project now shows an analysis. Green = Jenkins <-> SonarQube works. |
+| 3 | `jenkins/03-sonarqube.Jenkinsfile` | edit the URL. Adds the SonarQube scan. Open http://sonarqube.cdac.local: the project now shows an analysis. Green = Jenkins <-> SonarQube works. |
 | 4 | `jenkins/04-docker-trivy-push.Jenkinsfile` | edit the URL. Builds both images in the pod (Docker-in-Docker), Trivy scans them, then pushes `manual-<build>` to Docker Hub. About 30-40 minutes the first time. Green = Jenkins <-> Docker <-> Trivy <-> Docker Hub works. |
 
 Check on Docker Hub (Tags tab) that `manual-<n>` appeared. If Trivy fails, the push stage is skipped - that is the security gate working.
@@ -611,7 +611,7 @@ First test PagerDuty alone (the curl test at the end of `docs/PAGERDUTY.md`). Th
 ```bash
 kubectl -n sre-demo run badtraffic --rm -i --restart=Never --image=busybox:1.36 -- sh -c 'end=$(( $(date +%s) + 900 )); i=0; while [ $(date +%s) -lt $end ]; do i=$((i+1)); if [ $((i%10)) -lt 4 ]; then p=/fail; else p=/; fi; wget -qO- -T 5 "http://hello-app-headless.sre-demo.svc.cluster.local:8080$p" >/dev/null 2>&1; sleep 0.2; done; echo done'
 ```
-After 2-3 minutes: Prometheus -> *Alerts*: `HelloAppHighErrorRate` and `HelloAppErrorBudgetFastBurn` turn **Firing** -> Alertmanager (http://alertmanager.sre.local) lists them -> PagerDuty incident -> your **phone rings** and **Gmail** receives a mail. Make a new portal report: the availability SLO is **BREACHED** and the error budget negative. More experiments:
+After 2-3 minutes: Prometheus -> *Alerts*: `HelloAppHighErrorRate` and `HelloAppErrorBudgetFastBurn` turn **Firing** -> Alertmanager (http://alertmanager.cdac.local) lists them -> PagerDuty incident -> your **phone rings** and **Gmail** receives a mail. Make a new portal report: the availability SLO is **BREACHED** and the error budget negative. More experiments:
 ```bash
 kubectl -n sre-demo scale deployment/hello-app --replicas=1       # alert HelloAppReplicasUnavailable
 kubectl -n sre-demo scale deployment/hello-app --replicas=2       # back to normal
@@ -619,8 +619,8 @@ kubectl -n sre-demo set env deployment/hello-app EXTRA_LATENCY_MS=900   # latenc
 ```
 
 ## Part 16 - Pause or delete
-* **Pause** (keep data): *Suspend* the VM in VMware (or shut Ubuntu down). Later start it, wait ~5 minutes for the pods (`kubectl get pods -A`) and open the URLs again (nothing else to start). (A node `NotReady` after a hard power-off: `docker restart sre-local-control-plane sre-local-worker sre-local-worker2`.)
-* **Delete everything:** `kind delete cluster --name sre-local`. Images on Docker Hub and code on GitHub stay. Rebuild with Parts 5-12 (the secrets files are still in `~/secrets`).
+* **Pause** (keep data): *Suspend* the VM in VMware (or shut Ubuntu down). Later start it, wait ~5 minutes for the pods (`kubectl get pods -A`) and open the URLs again (nothing else to start). (A node `NotReady` after a hard power-off: `docker restart cdac.local-control-plane cdac.local-worker cdac.local-worker2`.)
+* **Delete everything:** `kind delete cluster --name cdac.local`. Images on Docker Hub and code on GitHub stay. Rebuild with Parts 5-12 (the secrets files are still in `~/secrets`).
 
 ---
 ## Appendix A - Changing a configuration file
@@ -636,7 +636,7 @@ Everyday commands: `kubectl get pods -A` - `kubectl -n <ns> describe pod <pod>` 
 ## Troubleshooting
 | Symptom | Fix |
 |---|---|
-| URL says *Server not found* | The name is missing in `/etc/hosts` (step 5.3): `getent hosts jenkins.sre.local` must print an address. |
+| URL says *Server not found* | The name is missing in `/etc/hosts` (step 5.3): `getent hosts jenkins.cdac.local` must print an address. |
 | URL shows **404 Not Found** (nginx page) | The tool is not installed yet, or its Ingress is missing: `kubectl get ingress -A`. |
 | URL shows **503** | The pod behind it is not Ready yet: `kubectl get pods -A`; wait and refresh. |
 | `kind create cluster`: port 80 already in use | Something on the VM uses port 80: `sudo ss -ltnp \| grep ':80 '`, stop it (e.g. `sudo systemctl stop apache2`). |

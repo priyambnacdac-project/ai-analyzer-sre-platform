@@ -1,6 +1,6 @@
 # Grafana: connect it, import dashboards and build your own for the application pods
 
-Open Grafana at **http://grafana.sre.local** (ingress, see `docs/URLS.md`; user and password = the ones you encoded in `~/secrets/02-grafana-admin.yaml`).
+Open Grafana at **http://grafana.cdac.local** (ingress, see `docs/URLS.md`; user and password = the ones you encoded in `~/secrets/02-grafana-admin.yaml`).
 In this learning edition Grafana starts **empty**: you connect and fill it by hand.
 
 ## 1. Connect Grafana to Prometheus (Figure 18)

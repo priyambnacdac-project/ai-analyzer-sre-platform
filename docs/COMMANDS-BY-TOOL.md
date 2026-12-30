@@ -39,8 +39,8 @@ echo $?          # 0 = passed (you may push), 1 = vulnerabilities found (do NOT 
 ```
 ## kind and kubectl basics (Part 5)
 ```bash
-kind create cluster --name sre-local --config kind/kind-config.yaml --image kindest/node:v1.30.8
-kind get clusters      kind delete cluster --name sre-local
+kind create cluster --name cdac.local --config kind/kind-config.yaml --image kindest/node:v1.30.8
+kind get clusters      kind delete cluster --name cdac.local
 kubectl cluster-info   kubectl get nodes -o wide   kubectl config current-context
 kubectl get pods -A    kubectl get svc,ingress,pvc -A
 kubectl -n <ns> describe pod <pod>      kubectl -n <ns> logs <pod> --tail=50 [-f]      kubectl -n <ns> exec -it <pod> -- sh
@@ -54,7 +54,7 @@ kubectl -n <ns> port-forward svc/<service> <local>:<port>      # temporary fallb
 ```bash
 kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v1.11.3/deploy/static/provider/kind/deploy.yaml
 kubectl -n ingress-nginx wait --for=condition=ready pod --selector=app.kubernetes.io/component=controller --timeout=180s
-echo "127.0.0.1 jenkins.sre.local sonarqube.sre.local grafana.sre.local prometheus.sre.local alertmanager.sre.local kibana.sre.local portal.sre.local hello.sre.local" | sudo tee -a /etc/hosts
+echo "127.0.0.1 jenkins.cdac.local sonarqube.cdac.local grafana.cdac.local prometheus.cdac.local alertmanager.cdac.local kibana.cdac.local portal.cdac.local hello.cdac.local" | sudo tee -a /etc/hosts
 kubectl get ingress -A
 ```
 ## Secrets with base64 (Part 6)
@@ -86,9 +86,9 @@ kubectl apply -f k8s/10-monitoring/03-prometheus-rules.yaml && kubectl -n monito
 kubectl apply -f k8s/10-monitoring/05-alertmanager.yaml     && kubectl -n monitoring rollout restart deployment/alertmanager
 kubectl -n monitoring logs deploy/prometheus --tail=20      kubectl -n monitoring logs deploy/alertmanager --tail=20
 ```
-UI: http://prometheus.sre.local (Status -> Targets, Alerts, Graph), http://alertmanager.sre.local
+UI: http://prometheus.cdac.local (Status -> Targets, Alerts, Graph), http://alertmanager.cdac.local
 ## Grafana (Part 8) - in the web UI (Figures 18-20)
-Data source URL: `http://prometheus.monitoring.svc.cluster.local:9090` - import `grafana/dashboards/*.json` - UI: http://grafana.sre.local
+Data source URL: `http://prometheus.monitoring.svc.cluster.local:9090` - import `grafana/dashboards/*.json` - UI: http://grafana.cdac.local
 ## Elasticsearch / Kibana / Filebeat (Part 9)
 ```bash
 kubectl create -f https://download.elastic.co/downloads/eck/2.14.0/crds.yaml
@@ -97,13 +97,13 @@ kubectl apply -f k8s/20-logging/
 kubectl -n logging get elasticsearch,kibana,beat
 kubectl -n logging get secret logging-es-es-elastic-user -o go-template='{{.data.elastic | base64decode}}'; echo
 ```
-UI: http://kibana.sre.local (user `elastic`) - create the Data View `filebeat-*` (Figure 21), read logs in Discover (Figure 22)
+UI: http://kibana.cdac.local (user `elastic`) - create the Data View `filebeat-*` (Figure 21), read logs in Discover (Figure 22)
 ## SonarQube (Part 11)
 ```bash
 kubectl apply -f k8s/30-sonarqube/
 kubectl -n cicd get pods -w        kubectl -n cicd logs deploy/sonarqube --tail=5
 ```
-UI: http://sonarqube.sre.local - `admin/admin` -> new password -> create project `ai-analyzer-sre-platform` (Figure 10) -> token (Figure 9)
+UI: http://sonarqube.cdac.local - `admin/admin` -> new password -> create project `ai-analyzer-sre-platform` (Figure 10) -> token (Figure 9)
 ## Jenkins (Parts 12, 13)
 ```bash
 kubectl apply -f k8s/40-jenkins/
@@ -112,7 +112,7 @@ kubectl -n cicd exec deploy/jenkins -c jenkins -- cat /var/jenkins_home/secrets/
 kubectl -n cicd get pods                                        # while a build runs: the temporary agent pod
 cat jenkins/01-test-agent.Jenkinsfile                           # (02, 03, 04, and ../Jenkinsfile) copy into the job
 ```
-UI: http://jenkins.sre.local - unlock (Fig. 11) - Kubernetes plugin (Fig. 12) - credentials `sonar-token`, `dockerhub` (Fig. 13) - cloud (Fig. 14) - job (Fig. 15) - script (Fig. 16) - from SCM + Poll SCM `* * * * *` (Fig. 17)
+UI: http://jenkins.cdac.local - unlock (Fig. 11) - Kubernetes plugin (Fig. 12) - credentials `sonar-token`, `dockerhub` (Fig. 13) - cloud (Fig. 14) - job (Fig. 15) - script (Fig. 16) - from SCM + Poll SCM `* * * * *` (Fig. 17)
 ## PagerDuty (Parts 2, 6, 15)
 UI: service + Prometheus integration key, phone, notification rules (Figures 7, 8). Then:
 ```bash
@@ -124,6 +124,6 @@ curl -s -X POST https://events.pagerduty.com/v2/enqueue -H 'Content-Type: applic
 Real alert test: the 40%-failures traffic command of Part 15.
 ## Clean up (Part 16)
 ```bash
-kind delete cluster --name sre-local                   # removes the whole cluster and all its data
+kind delete cluster --name cdac.local                   # removes the whole cluster and all its data
 docker system prune -a                                  # frees disk space (optional)
 ```

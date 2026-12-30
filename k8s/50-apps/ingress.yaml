@@ -1,6 +1,6 @@
 # URLs for the applications.
-#  portal.sre.local -> Application AI Analyzer Portal
-#  hello.sre.local  -> hello-app through the normal Service (the round-robin DNS demo uses the headless Service INSIDE the cluster, see the guide)
+#  portal.cdac.local -> Application AI Analyzer Portal
+#  hello.cdac.local  -> hello-app through the normal Service (the round-robin DNS demo uses the headless Service INSIDE the cluster, see the guide)
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
@@ -9,11 +9,11 @@ metadata:
 spec:
   ingressClassName: nginx
   rules:
-    - host: portal.sre.local
+    - host: portal.cdac.local
       http:
         paths:
           - { path: /, pathType: Prefix, backend: { service: { name: ai-analyzer-portal, port: { number: 80 } } } }
-    - host: hello.sre.local
+    - host: hello.cdac.local
       http:
         paths:
           - { path: /, pathType: Prefix, backend: { service: { name: hello-app, port: { number: 80 } } } }

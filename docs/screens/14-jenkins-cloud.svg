@@ -9,7 +9,7 @@
 <circle cx="34" cy="17.0" r="5.5" fill="#febc2e"/>
 <circle cx="52" cy="17.0" r="5.5" fill="#28c840"/>
 <rect x="84" y="6" width="816" height="22" rx="11" fill="#fff" stroke="#cfd4da"/>
-<text x="100" y="21" font-size="12" fill="#555">http://jenkins.sre.local/manage/cloud/</text>
+<text x="100" y="21" font-size="12" fill="#555">http://jenkins.cdac.local/manage/cloud/</text>
 <svg x="0" y="34" width="920" height="540" viewBox="0 0 920 540" overflow="hidden">
 <rect x="0" y="0" width="920" height="48" rx="0" fill="#335061" stroke="none" stroke-width="1"/>
 <text x="16" y="29.0" font-size="15" font-weight="bold" fill="#fff" text-anchor="start">Jenkins</text>
