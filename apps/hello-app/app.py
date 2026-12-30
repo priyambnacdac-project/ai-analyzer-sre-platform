@@ -43,7 +43,7 @@ def hello():
         time.sleep(EXTRA_LATENCY_MS / 1000)
     if ERROR_RATE and random.random() < ERROR_RATE:
         return jsonify(error="injected failure", pod=POD_NAME), 500
-    return jsonify(message="Hello from the SRE training app", pod=POD_NAME)
+    return jsonify(message="Hello from the CDAC Noida August-February Batch 2026-2027 PG-ITISS", pod=POD_NAME)
 
 
 @app.route("/fail")
