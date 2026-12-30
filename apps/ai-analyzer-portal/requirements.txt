@@ -3,5 +3,5 @@ flask>=3.0,<4
 gunicorn>=23.0
 requests>=2.32
 prometheus-client>=0.21
-transformers>=4.50,<5
+transformers>=5.25.0
 sentencepiece>=0.2

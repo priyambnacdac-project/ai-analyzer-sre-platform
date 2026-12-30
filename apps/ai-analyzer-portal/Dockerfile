@@ -1,8 +1,13 @@
-FROM python:3.12-slim
+FROM python:3.12-slim-bookworm
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 HF_HOME=/tmp/hf
-RUN apt-get update && apt-get -y upgrade && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get -y upgrade && apt-get clean && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 # CPU-only PyTorch (the default wheel on PyPI is the huge CUDA build)
+RUN python -m pip install --no-cache-dir --upgrade \
+    pip \
+    "setuptools>=78.1.1" \
+    "jaraco.context>=6.1.0" \
+    "wheel>=0.46.2"
 RUN pip install torch --index-url https://download.pytorch.org/whl/cpu
 COPY requirements.txt .
 RUN pip install -r requirements.txt
