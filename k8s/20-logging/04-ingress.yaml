@@ -6,7 +6,7 @@ metadata:
 spec:
   ingressClassName: nginx
   rules:
-    - host: kibana.sre.local
+    - host: kibana.cdac.local
       http:
         paths:
           - { path: /, pathType: Prefix, backend: { service: { name: logging-kb-kb-http, port: { number: 5601 } } } }

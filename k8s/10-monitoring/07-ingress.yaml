@@ -7,15 +7,15 @@ metadata:
 spec:
   ingressClassName: nginx
   rules:
-    - host: prometheus.sre.local
+    - host: prometheus.cdac.local
       http:
         paths:
           - { path: /, pathType: Prefix, backend: { service: { name: prometheus, port: { number: 9090 } } } }
-    - host: alertmanager.sre.local
+    - host: alertmanager.cdac.local
       http:
         paths:
           - { path: /, pathType: Prefix, backend: { service: { name: alertmanager, port: { number: 9093 } } } }
-    - host: grafana.sre.local
+    - host: grafana.cdac.local
       http:
         paths:
           - { path: /, pathType: Prefix, backend: { service: { name: grafana, port: { number: 3000 } } } }

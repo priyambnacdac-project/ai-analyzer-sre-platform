@@ -5,14 +5,14 @@ They work **inside the Ubuntu VM** (Firefox) because of the ingress controller (
 
 | Tool | URL | Login | Installed in | Ingress file |
 |---|---|---|---|---|
-| Application AI Analyzer Portal | http://portal.sre.local (also http://localhost:8081) | user/password you put in `ai-analyzer-auth` | Part 7 | `k8s/50-apps/ingress.yaml` |
-| hello-app | http://hello.sre.local | none | Part 7 | `k8s/50-apps/ingress.yaml` |
-| Prometheus | http://prometheus.sre.local | none | Part 8 | `k8s/10-monitoring/07-ingress.yaml` |
-| Alertmanager | http://alertmanager.sre.local | none | Part 8 | `k8s/10-monitoring/07-ingress.yaml` |
-| Grafana | http://grafana.sre.local | user/password you put in `grafana-admin` | Part 8 | `k8s/10-monitoring/07-ingress.yaml` |
-| Kibana | http://kibana.sre.local | `elastic` / `kubectl -n logging get secret logging-es-es-elastic-user -o go-template='{{.data.elastic \| base64decode}}'` | Part 9 | `k8s/20-logging/04-ingress.yaml` |
-| SonarQube | http://sonarqube.sre.local | `admin` / the password you set at first login | Part 11 | `k8s/30-sonarqube/03-ingress.yaml` |
-| Jenkins | http://jenkins.sre.local | the admin user you create at first login | Part 12 | `k8s/40-jenkins/03-ingress.yaml` |
+| Application AI Analyzer Portal | http://portal.cdac.local (also http://localhost:8081) | user/password you put in `ai-analyzer-auth` | Part 7 | `k8s/50-apps/ingress.yaml` |
+| hello-app | http://hello.cdac.local | none | Part 7 | `k8s/50-apps/ingress.yaml` |
+| Prometheus | http://prometheus.cdac.local | none | Part 8 | `k8s/10-monitoring/07-ingress.yaml` |
+| Alertmanager | http://alertmanager.cdac.local | none | Part 8 | `k8s/10-monitoring/07-ingress.yaml` |
+| Grafana | http://grafana.cdac.local | user/password you put in `grafana-admin` | Part 8 | `k8s/10-monitoring/07-ingress.yaml` |
+| Kibana | http://kibana.cdac.local | `elastic` / `kubectl -n logging get secret logging-es-es-elastic-user -o go-template='{{.data.elastic \| base64decode}}'` | Part 9 | `k8s/20-logging/04-ingress.yaml` |
+| SonarQube | http://sonarqube.cdac.local | `admin` / the password you set at first login | Part 11 | `k8s/30-sonarqube/03-ingress.yaml` |
+| Jenkins | http://jenkins.cdac.local | the admin user you create at first login | Part 12 | `k8s/40-jenkins/03-ingress.yaml` |
 
 Check the live list any time: `kubectl get ingress -A`
 
@@ -38,7 +38,7 @@ A public URL such as `jenkins.yourcompany.com` would need a cloud load balancer,
 For a quick public test of one tool you could use a tunnel tool, but that is outside this training.
 
 ## If a URL does not open
-1. `getent hosts jenkins.sre.local` must print `127.0.0.1` (else redo step 5.3).
+1. `getent hosts jenkins.cdac.local` must print `127.0.0.1` (else redo step 5.3).
 2. `kubectl -n ingress-nginx get pods` -> controller Running.
 3. `kubectl get ingress -A` -> your tool has a row.
 4. `kubectl get pods -A` -> the tool's pod is Running 1/1 (a 503 page means "not ready yet").

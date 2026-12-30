@@ -1,5 +1,5 @@
 # 1 control-plane + 2 workers (so the two hello pods can land on different nodes)
-#  - ports 80/443 of the VM -> the ingress controller (this is what gives every tool a URL like http://jenkins.sre.local)
+#  - ports 80/443 of the VM -> the ingress controller (this is what gives every tool a URL like http://jenkins.cdac.local)
 #  - port 8081 of the VM    -> NodePort 30080 (the portal, a second way in)
 kind: Cluster
 apiVersion: kind.x-k8s.io/v1alpha4

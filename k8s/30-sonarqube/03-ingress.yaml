@@ -8,7 +8,7 @@ metadata:
 spec:
   ingressClassName: nginx
   rules:
-    - host: sonarqube.sre.local
+    - host: sonarqube.cdac.local
       http:
         paths:
           - { path: /, pathType: Prefix, backend: { service: { name: sonarqube, port: { number: 9000 } } } }
