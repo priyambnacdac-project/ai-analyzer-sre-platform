@@ -1,5 +1,6 @@
-# Alertmanager: receives alerts from Prometheus and sends them to PagerDuty (phone call + e-mail via PagerDuty).
-# Needs the Secret "pagerduty-routing-key" (key routing-key) - create it by hand first (docs/PAGERDUTY.md).
+# Alertmanager: receives the alerts of Prometheus, groups them and shows them in its web UI (http://alertmanager.sre.local).
+# PagerDuty (phone call + e-mail) is NOT configured yet. When you want it, follow "Adding PagerDuty later" in docs/PAGERDUTY.md:
+# it adds one route, one receiver, one Secret and one volume to this file.
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -10,29 +11,13 @@ data:
     global:
       resolve_timeout: 5m
     route:
-      receiver: "null"
+      receiver: "null"                     # no notification target yet: alerts are only visible in the Alertmanager UI
       group_by: [alertname, namespace]
       group_wait: 30s
       group_interval: 5m
       repeat_interval: 4h
-      routes:
-        - receiver: pagerduty              # page only for our application namespace
-          matchers:
-            - namespace="sre-demo"
-            - severity=~"critical|warning"
     receivers:
       - name: "null"
-      - name: pagerduty
-        pagerduty_configs:
-          - routing_key_file: /etc/alertmanager/secrets/pagerduty/routing-key
-            send_resolved: true
-            severity: '{{ if eq .CommonLabels.severity "critical" }}critical{{ else }}warning{{ end }}'
-            description: '{{ .CommonAnnotations.summary }}'
-            details:
-              alertname: '{{ .CommonLabels.alertname }}'
-              namespace: '{{ .CommonLabels.namespace }}'
-              pod: '{{ .CommonLabels.pod }}'
-              description: '{{ .CommonAnnotations.description }}'
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -64,13 +49,10 @@ spec:
             limits: { memory: 200Mi }
           volumeMounts:
             - { name: config, mountPath: /etc/alertmanager/alertmanager.yml, subPath: alertmanager.yml }
-            - { name: pagerduty-key, mountPath: /etc/alertmanager/secrets/pagerduty, readOnly: true }
             - { name: storage, mountPath: /alertmanager }
       volumes:
         - name: config
           configMap: { name: alertmanager-config }
-        - name: pagerduty-key
-          secret: { secretName: pagerduty-routing-key }
         - name: storage
           emptyDir: {}
 ---

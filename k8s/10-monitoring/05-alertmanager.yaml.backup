@@ -1,0 +1,83 @@
+# Alertmanager: receives alerts from Prometheus and sends them to PagerDuty (phone call + e-mail via PagerDuty).
+# Needs the Secret "pagerduty-routing-key" (key routing-key) - create it by hand first (docs/PAGERDUTY.md).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: alertmanager-config
+  namespace: monitoring
+data:
+  alertmanager.yml: |
+    global:
+      resolve_timeout: 5m
+    route:
+      receiver: "null"
+      group_by: [alertname, namespace]
+      group_wait: 30s
+      group_interval: 5m
+      repeat_interval: 4h
+      routes:
+        - receiver: pagerduty              # page only for our application namespace
+          matchers:
+            - namespace="sre-demo"
+            - severity=~"critical|warning"
+    receivers:
+      - name: "null"
+      - name: pagerduty
+        pagerduty_configs:
+          - routing_key_file: /etc/alertmanager/secrets/pagerduty/routing-key
+            send_resolved: true
+            severity: '{{ if eq .CommonLabels.severity "critical" }}critical{{ else }}warning{{ end }}'
+            description: '{{ .CommonAnnotations.summary }}'
+            details:
+              alertname: '{{ .CommonLabels.alertname }}'
+              namespace: '{{ .CommonLabels.namespace }}'
+              pod: '{{ .CommonLabels.pod }}'
+              description: '{{ .CommonAnnotations.description }}'
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: alertmanager
+  namespace: monitoring
+  labels: { app: alertmanager }
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: alertmanager }
+  template:
+    metadata:
+      labels: { app: alertmanager }
+    spec:
+      securityContext: { runAsNonRoot: true, runAsUser: 65534 }
+      containers:
+        - name: alertmanager
+          image: prom/alertmanager:v0.27.0
+          args:
+            - --config.file=/etc/alertmanager/alertmanager.yml
+            - --storage.path=/alertmanager
+          ports:
+            - { name: web, containerPort: 9093 }
+          readinessProbe:
+            httpGet: { path: /-/ready, port: web }
+          resources:
+            requests: { cpu: 20m, memory: 64Mi }
+            limits: { memory: 200Mi }
+          volumeMounts:
+            - { name: config, mountPath: /etc/alertmanager/alertmanager.yml, subPath: alertmanager.yml }
+            - { name: pagerduty-key, mountPath: /etc/alertmanager/secrets/pagerduty, readOnly: true }
+            - { name: storage, mountPath: /alertmanager }
+      volumes:
+        - name: config
+          configMap: { name: alertmanager-config }
+        - name: pagerduty-key
+          secret: { secretName: pagerduty-routing-key }
+        - name: storage
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata: { name: alertmanager, namespace: monitoring }
+spec:
+  selector: { app: alertmanager }
+  ports:
+    - { name: web, port: 9093, targetPort: web }
